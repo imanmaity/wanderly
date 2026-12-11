@@ -4,8 +4,8 @@
   "description": "Explore more. Plan Indian getaways door to door.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0c0c0e",
-  "theme_color": "#25307a",
+  "background_color": "#12260f",
+  "theme_color": "#12260f",
   "icons": [
     {
       "src": "/assets/mark-192.png",
