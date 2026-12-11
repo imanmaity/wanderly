@@ -6,7 +6,7 @@
 <title>Wanderly – Explore more | India trip planner</title>
 <meta name="description" content="Wanderly is a trip planner for India for students, friend groups and couples. Pick dates, set who is going and get ranked destinations with a dated itinerary, train, bus and flight options with estimated times and fares, packing and permit checklists, a long-weekend finder and a group expense splitter.">
 <meta name="theme-color" content="#12260f">
-<meta name="application-version" content="1.4.0">
+<meta name="application-version" content="1.5.0">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -443,6 +443,32 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 #fromList li[aria-selected=true],#fromList li:hover{background:linear-gradient(90deg,rgba(255,122,69,.22),rgba(255,77,141,.16))}
 #fromList li.note{cursor:default;color:var(--muted);font-size:13px;justify-content:flex-start}
 @media (prefers-reduced-motion:reduce){.qt,.chips button{transition:none}.qt:hover,.chips button:hover{transform:none}}
+
+/* ===== v1.5 photo stub: destination photo with a frosted-glass tab ===== */
+.ticket{grid-template-columns:260px 1fr;overflow:clip}
+.ticket .stub{position:relative;isolation:isolate;overflow:clip;padding:14px;gap:0;justify-content:flex-start;border-right:0;background-size:cover;background-position:center;color:#fff}
+.ticket .stub::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,16,8,.45) 0%,rgba(8,16,8,.05) 32%,rgba(8,16,8,.05) 52%,rgba(8,16,8,.55) 100%)}
+.ticket .stub .photo{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center;opacity:0;transition:opacity .6s ease}
+.ticket .stub.has-photo .photo{opacity:1}
+.stub-pin{position:sticky;top:16px;display:flex;flex-direction:column;gap:12px}
+.stub-top{align-self:flex-start;display:flex;flex-direction:column;gap:2px;padding:10px 16px 12px;border-radius:22px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.stub-top .rank,.stub-top .match small{color:rgba(255,255,255,.9)}
+.stub-glass{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:24px;background:rgba(14,26,14,.38);border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 14px 30px -12px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);text-shadow:0 1px 6px rgba(0,0,0,.3)}
+.stub-glass .kv{flex-direction:row;justify-content:space-between;align-items:baseline;gap:10px;padding-bottom:9px;border-bottom:1px solid rgba(255,255,255,.16)}
+.stub-glass .kv:last-of-type{border-bottom:0;padding-bottom:0}
+.stub-glass .kv span:first-child{color:rgba(255,255,255,.78);font-size:11px}
+.stub-glass .kv span:last-child{color:#fff;font-size:16px;white-space:nowrap}
+.stub-glass .kv.total span:last-child{font-size:20px}
+.credit{font-size:10px;color:rgba(255,255,255,.7);text-decoration:none;align-self:flex-end;margin-top:-2px}
+.credit:hover{color:#fff;text-decoration:underline}
+.credit[hidden]{display:none!important}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.stub-top{background:rgba(20,30,20,.55)}.stub-glass{background:rgba(14,26,14,.72)}}
+@media (max-width:640px){
+  .ticket{grid-template-columns:1fr}
+  .ticket .stub{min-height:420px;border-bottom:0}
+  .stub-top{flex-direction:row;align-items:baseline;gap:10px}
+  .ticket .stub{justify-content:space-between}.stub-pin{position:static;flex:1;justify-content:space-between}
+}
 </style>
 </head>
 <body>
@@ -605,7 +631,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
     <div class="help" id="help"></div>
     <span><span class="dot"></span>Live buttons open real-time results on that site: trains and seats on IRCTC, flight fares on Google Flights and Skyscanner, running status on the Railways' NTES site.</span>
     <span>Commute times, fares and trip costs on this page are estimates worked out from distance, not live data. Prices, weather and road conditions change, so check on the booking site before you pay. Wanderly has no tie-up with any of these sites.</span>
-    <span id="appVer" style="opacity:.7">Wanderly v1.4.0</span>
+    <span id="appVer" style="opacity:.7">Wanderly v1.5.0</span>
   </footer>
 </main>
 
@@ -1023,6 +1049,34 @@ function shareText(d,x,it){
   return lines.join("\n");
 }
 
+/* ---------- destination photos (Wikipedia page images, fetched in the browser and cached) ---------- */
+const WIKI={"kasol-parvati-valley":"Parvati Valley","mcleod-ganj-dharamshala":"McLeod Ganj","leh-ladakh":"Ladakh","gangtok-north-sikkim":"Gangtok","shillong-cherrapunji":"Shillong","andaman-havelock-neil":"Havelock Island","lonavala-khandala":"Lonavala","alleppey":"Alappuzha","manali":"Manali, Himachal Pradesh","auli":"Auli, Uttarakhand","ziro":"Ziro, Arunachal Pradesh","goa":"Goa","coorg":"Kodagu district","pondicherry":"Pondicherry"};
+let photoCache={};try{photoCache=JSON.parse(localStorage.getItem("wanderly-photos-v1")||"{}")}catch(e){}
+const photoReq={};
+function getPhoto(id,name){
+  if(photoCache[id]!==undefined)return Promise.resolve(photoCache[id]);
+  if(photoReq[id])return photoReq[id];
+  const title=WIKI[id]||name;
+  return photoReq[id]=fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(title.replace(/ /g,"_"))+"?redirect=true")
+    .then(r=>r.ok?r.json():null).then(j=>{
+      const th=j&&j.thumbnail&&j.thumbnail.source; const rec=th?{u:th.replace(/\/(\d+)px-/,"/900px-"),p:j.content_urls&&j.content_urls.desktop&&j.content_urls.desktop.page||""}:null;
+      photoCache[id]=rec; try{localStorage.setItem("wanderly-photos-v1",JSON.stringify(photoCache))}catch(e){}
+      return rec;
+    }).catch(()=>null);
+}
+function hydratePhotos(root){
+  root.querySelectorAll(".stub[data-photo]").forEach(el=>{
+    const id=el.dataset.photo, d=D.find(x=>x.id===id); if(!d)return;
+    getPhoto(id,d.n).then(rec=>{
+      if(!rec||!rec.u||!el.isConnected)return;
+      const img=new Image(); img.onload=()=>{
+        if(!el.isConnected)return; el.querySelector(".photo").style.backgroundImage='url("'+rec.u+'")'; el.classList.add("has-photo");
+        const c=el.querySelector(".credit"); if(c&&rec.p){c.href=rec.p;c.hidden=false}
+      }; img.src=rec.u;
+    });
+  });
+}
+
 /* ---------- plan view ---------- */
 const a=(t,u,p)=>`<a href="${esc(u)}" target="_blank" rel="noopener"${p?' class="primary"':""}>${esc(t)}</a>`;
 let lastPicks=[];
@@ -1041,14 +1095,22 @@ function renderPlan(){
     const why=[matched.length?"Matches "+matched.join(", ").toLowerCase():null,(st.who==="students"?d.st:d.cp)>=5?(st.who==="students"?"a backpacker favourite":"very couple friendly"):null,fit].filter(Boolean).join(" · ");
     const wa="https://wa.me/?text="+enc(shareText(d,x,it));
     return `<article class="ticket" data-id="${d.id}">
-      <div class="stub">
-        <span class="rank">PICK ${String(i+1).padStart(2,"0")}</span>
-        <div class="match">${x.s}<small>% match</small></div>
-        <div class="kv"><span>Per person</span><span>${rupee(x.est)}</span></div>
-        ${P>1?`<div class="kv"><span>Group of ${P}</span><span>${rupee(x.est*P)}</span></div>`:""}
-        <div class="kv"><span>Travel, return</span><span>${rupee(j.cost*2)}</span></div>
-        <div class="kv"><span>Stay &amp; food</span><span>${rupee(x.stayCost)}</span></div>
-        <div class="kv"><span>Journey</span><span>~${hrs(j.h)}</span></div>
+      <div class="stub" data-photo="${esc(d.id)}">
+        <div class="photo" aria-hidden="true"></div>
+        <div class="stub-pin">
+        <div class="stub-top">
+          <span class="rank">PICK ${String(i+1).padStart(2,"0")}</span>
+          <div class="match">${x.s}<small>% match</small></div>
+        </div>
+        <div class="stub-glass">
+          <div class="kv total"><span>Per person</span><span>${rupee(x.est)}</span></div>
+          ${P>1?`<div class="kv"><span>Group of ${P}</span><span>${rupee(x.est*P)}</span></div>`:""}
+          <div class="kv"><span>Travel, return</span><span>${rupee(j.cost*2)}</span></div>
+          <div class="kv"><span>Stay &amp; food</span><span>${rupee(x.stayCost)}</span></div>
+          <div class="kv"><span>Journey</span><span>~${hrs(j.h)}</span></div>
+          <a class="credit" hidden target="_blank" rel="noopener">Photo · Wikipedia</a>
+        </div>
+        </div>
       </div>
       <div class="body">
         <div class="head"><div><h3>${esc(d.n)}</h3><div class="state">${esc(d.s)} · ${Math.round(j.road/10)*10} km by road from ${esc(st.from)}</div></div>
@@ -1081,6 +1143,7 @@ function renderPlan(){
         </div>
       </div>
     </article>`}).join("");
+  hydratePhotos($("list"));
 }
 $("list").addEventListener("click",e=>{
   const b=e.target.closest("[data-act]"); if(!b)return; const card=b.closest(".ticket"), id=card.dataset.id;

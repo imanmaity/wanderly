@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.5.0
+- Result cards: the colored strip is now a photo of the destination with a frosted-glass tab holding match %, price, travel, stay and journey time. Photos come from Wikipedia (loaded in the browser, cached, with the old gradient as fallback).
+
 ## 1.4.0
 - "Starting from" is now a type-to-search box covering any city or town in India (nearest airport picked automatically).
 - Brighter look: sunrise hero, colourful quick-start tiles, emoji vibe chips, gradient buttons and ticket stubs.
