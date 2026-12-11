@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.0
+- "Starting from" is now a type-to-search box covering any city or town in India (nearest airport picked automatically).
+- Brighter look: sunrise hero, colourful quick-start tiles, emoji vibe chips, gradient buttons and ticket stubs.
+
 ## 1.3.0
 - Glass look: soft green aurora backdrop, frosted cards and header.
 - New hero: "Where will you go next?"

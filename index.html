@@ -6,7 +6,7 @@
 <title>Wanderly – Explore more | India trip planner</title>
 <meta name="description" content="Wanderly is a trip planner for India for students, friend groups and couples. Pick dates, set who is going and get ranked destinations with a dated itinerary, train, bus and flight options with estimated times and fares, packing and permit checklists, a long-weekend finder and a group expense splitter.">
 <meta name="theme-color" content="#12260f">
-<meta name="application-version" content="1.3.0">
+<meta name="application-version" content="1.4.0">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -402,6 +402,48 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 }
 @media (prefers-reduced-motion:reduce){.qt{transition:none}}
 </style>
+<style>
+/* v1.4 — livelier look + place search */
+:root{--sun:#ff7a45;--rose:#ff4d8d;--sky:#38c6ff;--violet:#7c5cff;--mint:#2fe3b0}
+.band{background:radial-gradient(60% 90% at 92% -10%,rgba(255,122,69,.55),transparent 62%),radial-gradient(55% 80% at 0% 110%,rgba(47,227,176,.32),transparent 60%),radial-gradient(40% 60% at 60% 0%,rgba(124,92,255,.35),transparent 70%),linear-gradient(170deg,#0e2a1d,#0b1730)!important}
+.brand h1{font-weight:700}
+.brand h1 em{background:linear-gradient(90deg,#ffd166,var(--sun) 45%,var(--rose));-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}
+.tabs a[aria-current=page]{background:linear-gradient(90deg,#d9f04a,#8fe36a);box-shadow:0 6px 18px rgba(143,227,106,.35)}
+.qt{border:0;position:relative;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.3)}
+.qt[data-q=snow]{background:linear-gradient(150deg,#38c6ff,#4a6bff)}
+.qt[data-q=cheap]{background:linear-gradient(150deg,#ffb23f,#ff6a3d)}
+.qt[data-q=couple]{background:linear-gradient(150deg,#ff6fa5,#ff8a4c)}
+.qt[data-q=solo]{background:linear-gradient(150deg,#9b7bff,#e052c4)}
+.qt:hover{background:none;transform:translateY(-4px) rotate(-.6deg);filter:saturate(1.15) brightness(1.06)}
+.qt[data-q=snow]:hover{background:linear-gradient(150deg,#38c6ff,#4a6bff)}.qt[data-q=cheap]:hover{background:linear-gradient(150deg,#ffb23f,#ff6a3d)}.qt[data-q=couple]:hover{background:linear-gradient(150deg,#ff6fa5,#ff8a4c)}.qt[data-q=solo]:hover{background:linear-gradient(150deg,#9b7bff,#e052c4)}
+.qt i{width:auto;height:auto;border-radius:0;background:none;box-shadow:none;font-style:normal;font-size:34px;line-height:1;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+.qt[data-q=snow] i::before{content:"🏔️"}.qt[data-q=cheap] i::before{content:"🎒"}.qt[data-q=couple] i::before{content:"🏖️"}.qt[data-q=solo] i::before{content:"🧭"}
+.qt span{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25);font-size:16px}
+.chips button[data-v]::before{margin-right:6px}
+[data-v=Beach]::before{content:"🏖️"}[data-v=Mountains]::before{content:"⛰️"}[data-v=Snow]::before{content:"❄️"}[data-v=Heritage]::before{content:"🏰"}[data-v=Adventure]::before{content:"🧗"}[data-v=Spiritual]::before{content:"🛕"}[data-v=Nature]::before{content:"🌿"}[data-v=Desert]::before{content:"🐪"}[data-v=Nightlife]::before{content:"🪩"}[data-v=Offbeat]::before{content:"🧭"}
+.chips button{background:rgba(255,255,255,.07);transition:transform .12s,background .15s}
+.chips button:hover{transform:translateY(-2px);background:rgba(255,255,255,.16)}
+.chips button[aria-pressed=true]{background:linear-gradient(90deg,#d9f04a,#8fe36a);box-shadow:0 6px 16px rgba(143,227,106,.3)}
+.seg button[aria-pressed=true]{background:linear-gradient(90deg,#d9f04a,#8fe36a)!important;color:#172208!important}
+.rangeVal{background:linear-gradient(90deg,var(--sun),var(--rose));color:#fff;font-weight:700}
+.btn:not(.ghost){background:linear-gradient(90deg,var(--sun),var(--rose));color:#fff;box-shadow:0 8px 20px rgba(255,77,141,.3)}
+.stub{background:linear-gradient(165deg,#ff7a45,#e0407f 60%,#6b46ff)}
+.ticket:nth-child(4n+2) .stub{background:linear-gradient(165deg,#22c7a9,#1c8fd6)}
+.ticket:nth-child(4n+3) .stub{background:linear-gradient(165deg,#ffb23f,#ff6a3d)}
+.ticket:nth-child(4n+4) .stub{background:linear-gradient(165deg,#8f6bff,#e052c4)}
+.stub .rank,.stub .match small{color:rgba(255,255,255,.85)}
+.combo{position:relative}
+.combo input{font:inherit;color:var(--ink);background:var(--surface);border:1px solid transparent;border-radius:8px;padding:10px 14px 10px 40px;width:100%;min-height:52px;font-weight:600;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23ff7a45' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:14px 50%}
+.combo input::placeholder{color:var(--muted);font-weight:400}
+.combo input:focus{outline:0;border-color:var(--sun);box-shadow:0 0 0 4px rgba(255,122,69,.25)}
+#fromList{position:absolute;z-index:30;left:0;right:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.4);max-height:320px;overflow:auto}
+#fromList li{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:10px 12px;border-radius:8px;cursor:pointer}
+#fromList li span{font-size:12.5px;color:var(--muted);white-space:nowrap}
+#fromList li[aria-selected=true],#fromList li:hover{background:linear-gradient(90deg,rgba(255,122,69,.22),rgba(255,77,141,.16))}
+#fromList li.note{cursor:default;color:var(--muted);font-size:13px;justify-content:flex-start}
+@media (prefers-reduced-motion:reduce){.qt,.chips button{transition:none}.qt:hover,.chips button:hover{transform:none}}
+</style>
 </head>
 <body>
 
@@ -478,7 +520,10 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
       </div>
       <div class="field">
         <label class="lbl" for="from">Starting from</label>
-        <select id="from"></select>
+        <div class="combo" id="fromBox">
+          <input id="from" type="text" role="combobox" aria-expanded="false" aria-controls="fromList" aria-autocomplete="list" placeholder="Search any city or town" autocomplete="off" spellcheck="false">
+          <ul id="fromList" role="listbox" aria-label="Matching places" hidden></ul>
+        </div>
       </div>
       <div class="field">
         <label class="lbl" for="region">Region</label>
@@ -560,7 +605,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
     <div class="help" id="help"></div>
     <span><span class="dot"></span>Live buttons open real-time results on that site: trains and seats on IRCTC, flight fares on Google Flights and Skyscanner, running status on the Railways' NTES site.</span>
     <span>Commute times, fares and trip costs on this page are estimates worked out from distance, not live data. Prices, weather and road conditions change, so check on the booking site before you pay. Wanderly has no tie-up with any of these sites.</span>
-    <span id="appVer" style="opacity:.7">Wanderly v1.3.0</span>
+    <span id="appVer" style="opacity:.7">Wanderly v1.4.0</span>
   </footer>
 </main>
 
@@ -719,6 +764,10 @@ const rupeeExact=n=>"₹"+Math.round(n).toLocaleString("en-IN");
 const fmtDate=d=>d.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"});
 const hrs=h=>h<1?Math.round(h*60)+" min":(h<10?(Math.round(h*2)/2):Math.round(h))+" h";
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+/* nearest airport for any searched place; rail station falls back to the place name */
+const HUBS=[["AMD",23.07,72.63],["BOM",19.09,72.87],["DEL",28.56,77.10],["BLR",13.20,77.71],["PNQ",18.58,73.92],["HYD",17.24,78.43],["MAA",12.99,80.17],["CCU",22.65,88.45],["JAI",26.82,75.81],["IXC",30.67,76.79],["LKO",26.76,80.88],["IDR",22.73,75.80],["STV",21.11,72.74],["BDQ",22.34,73.23],["COK",10.15,76.40],["BHO",23.29,77.34],["GAU",26.11,91.59],["NAG",21.09,79.05],["PAT",25.59,85.09],["BBI",20.24,85.82],["VTZ",17.72,83.22],["CJB",11.03,77.04],["TRV",8.48,76.92],["DED",30.19,78.18],["GOI",15.38,73.83],["UDR",24.62,73.90],["JDH",26.25,73.05],["IXJ",32.69,74.84],["SXR",33.99,74.77],["ATQ",31.71,74.80],["VNS",25.45,82.86],["IXR",23.31,85.32],["RPR",21.18,81.74],["IXM",9.83,78.09],["IXE",12.96,74.89],["CCJ",11.14,75.96],["TRZ",10.77,78.71],["IXB",26.68,88.33],["IMF",24.76,93.90],["AGR",27.16,77.96],["GWL",26.29,78.23],["RAJ",22.31,70.78],["BHJ",23.29,69.67],["IXU",19.86,75.40],["VGA",16.53,80.80],["TIR",13.63,79.54],["IXA",23.89,91.25],["DIB",27.48,95.02],["JLR",23.18,80.05],["GAY",24.74,84.95]];
+function nearestHub(lat,lon){let b=HUBS[0],m=1e9;HUBS.forEach(h=>{const d=km([lat,lon],[h[1],h[2]]);if(d<m){m=d;b=h}});return b[0]}
+function addPlace(g){if(!CITIES[g.k])CITIES[g.k]=[g.lat,g.lon,nearestHub(g.lat,g.lon),g.name]}
 const load=(k,f)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 
@@ -726,7 +775,8 @@ const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const st=Object.assign({who:"students",pax:4,couples:1,dep:"",ret:"",budget:15000,from:"Ahmedabad",region:"any",vibes:[],safe:[],saved:[]},load("wanderly-prefs-v4",{}));
 if(!st.dep||parse(st.dep)<today){const f=nextFriday(addDays(today,3));st.dep=iso(f);st.ret=iso(addDays(f,4))}
 if(!st.ret||daysBetween(st.dep,st.ret)<1)st.ret=iso(addDays(parse(st.dep),4));
-if(!CITIES[st.from])st.from="Ahmedabad";
+if(st.fromGeo&&st.fromGeo.k===st.from)addPlace(st.fromGeo);
+if(!CITIES[st.from]){st.from="Ahmedabad";delete st.fromGeo}
 st.pax=Math.min(20,Math.max(1,+st.pax||4));st.couples=Math.min(8,Math.max(1,+st.couples||1));
 st.saved=(st.saved||[]).filter(id=>D.some(d=>d.id===id));
 const packState=load("wanderly-pack",{});
@@ -737,7 +787,49 @@ const pax=()=>st.who==="couple"?st.couples*2:st.pax;
 const groupFactor=()=>{if(st.who==="couple")return st.couples>=2?0.92:1;const n=st.pax;return n===1?1.2:n<=3?1:n<=6?0.9:0.85};
 const whoText=()=>st.who==="couple"?(st.couples===1?"a couple":st.couples+" couples"):(st.pax===1?"solo":st.pax+" friends");
 
-Object.keys(CITIES).sort().forEach(c=>$("from").add(new Option(c,c)));
+(function(){
+  const inp=$("from"),list=$("fromList");let items=[],act=-1,ctl=null,tm=null;
+  const POP=["Ahmedabad","Mumbai","Delhi","Bengaluru","Pune","Hyderabad"];
+  const local=q=>Object.keys(CITIES).filter(k=>k.toLowerCase().includes(q)).sort((a,b)=>(a.toLowerCase().startsWith(q)?0:1)-(b.toLowerCase().startsWith(q)?0:1)||a.localeCompare(b)).slice(0,5).map(k=>({k,name:k,sub:"",lat:CITIES[k][0],lon:CITIES[k][1],local:1}));
+  function render(note){
+    list.innerHTML=items.map((it,i)=>'<li role="option" id="fo'+i+'" data-i="'+i+'" aria-selected="'+(i===act)+'"><b>'+esc(it.name)+'</b><span>'+esc(it.sub||"Major city")+'</span></li>').join("")+(note?'<li class="note">'+esc(note)+'</li>':"");
+    list.hidden=!items.length&&!note;inp.setAttribute("aria-expanded",String(!list.hidden));
+    if(act>=0)inp.setAttribute("aria-activedescendant","fo"+act);else inp.removeAttribute("aria-activedescendant");
+  }
+  const close=()=>{list.hidden=true;act=-1;inp.setAttribute("aria-expanded","false")};
+  function pick(it){
+    const k=it.local?it.k:(it.sub?it.name+", "+it.sub:it.name);
+    if(!it.local){const g={k,lat:it.lat,lon:it.lon,name:it.name};addPlace(g);st.fromGeo=g}else delete st.fromGeo;
+    st.from=k;inp.value=k;close();changed();
+  }
+  async function remote(q){
+    if(ctl)ctl.abort();ctl=new AbortController();
+    try{const r=await fetch("https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(q)+"&count=10&language=en&format=json&countryCode=IN",{signal:ctl.signal});
+      const j=await r.json();return(j.results||[]).filter(x=>x.country_code==="IN").map(x=>({name:x.name,sub:x.admin1||"",lat:x.latitude,lon:x.longitude}))}
+    catch(e){return e.name==="AbortError"?null:false}
+  }
+  function search(){
+    const q=inp.value.trim().toLowerCase();clearTimeout(tm);act=-1;
+    if(q.length<2){items=POP.map(k=>({k,name:k,sub:"",lat:CITIES[k][0],lon:CITIES[k][1],local:1}));render();return}
+    const loc=local(q);items=loc;render("Searching all of India…");
+    tm=setTimeout(async()=>{
+      const res=await remote(q);if(res===null)return;
+      if(res===false){items=loc;render(loc.length?"":"Can't reach search right now. Try a bigger nearby city.");return}
+      const seen=new Set(loc.map(l=>l.name.toLowerCase()));
+      items=loc.concat(res.filter(r=>!seen.has(r.name.toLowerCase())).slice(0,7));
+      render(items.length?"":"No place found. Check the spelling?");
+    },220);
+  }
+  inp.addEventListener("input",search);
+  inp.addEventListener("focus",()=>{inp.select();search()});
+  inp.addEventListener("keydown",e=>{
+    if(e.key==="ArrowDown"||e.key==="ArrowUp"){if(!items.length)return;e.preventDefault();act=(act+(e.key==="ArrowDown"?1:-1)+items.length)%items.length;render()}
+    else if(e.key==="Enter"){e.preventDefault();if(items[act>=0?act:0]&&!list.hidden)pick(items[act>=0?act:0])}
+    else if(e.key==="Escape"){close();inp.value=st.from}
+  });
+  list.addEventListener("mousedown",e=>{e.preventDefault();const li=e.target.closest("[data-i]");if(li)pick(items[+li.dataset.i])});
+  inp.addEventListener("blur",()=>{clearTimeout(tm);if(ctl)ctl.abort();close();inp.value=st.from});
+})();
 VIBES.forEach(v=>{const b=document.createElement("button");b.type="button";b.id="vibe-"+v.toLowerCase();b.textContent=v;b.dataset.v=v;$("vibes").append(b)});
 
 function syncForm(){
@@ -1115,7 +1207,7 @@ $("safety").addEventListener("click",e=>{const b=e.target.closest("button");if(!
 $("paxMinus").addEventListener("click",()=>{if(st.who==="couple")st.couples=Math.max(1,st.couples-1);else st.pax=Math.max(1,st.pax-1);changed()});
 $("paxPlus").addEventListener("click",()=>{if(st.who==="couple")st.couples=Math.min(8,st.couples+1);else st.pax=Math.min(20,st.pax+1);changed()});
 $("budget").addEventListener("input",()=>{st.budget=+$("budget").value;changed()});
-["from","region"].forEach(id=>$(id).addEventListener("input",()=>{st[id]=$(id).value;changed()}));
+["region"].forEach(id=>$(id).addEventListener("input",()=>{st[id]=$(id).value;changed()}));
 $("prefs").addEventListener("submit",e=>e.preventDefault());
 
 /* Quick starts: one tap sets a sensible set of preferences. */

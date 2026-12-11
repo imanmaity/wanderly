@@ -1,5 +1,5 @@
 /* Wanderly service worker. Bump VERSION on every release so old caches are dropped. */
-const VERSION = "1.3.0";
+const VERSION = "1.4.0";
 const CACHE = "wanderly-" + VERSION;
 const SHELL = [
   "/",
@@ -32,6 +32,8 @@ self.addEventListener("fetch", e => {
   const req = e.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
+  const isFont = url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com";
+  if (url.origin !== location.origin && !isFont) return; // place search etc. always goes to the network
 
   // Pages: network first, fall back to the cached app shell when offline.
   if (req.mode === "navigate") {
