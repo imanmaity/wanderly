@@ -1,0 +1,986 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wanderly – Explore more | India trip planner</title>
+<meta name="description" content="Wanderly is a trip planner for India for students, friend groups and couples. Pick dates, set who is going and get ranked destinations with a dated itinerary, train, bus and flight options with estimated times and fares, packing and permit checklists, a long-weekend finder and a group expense splitter.">
+<meta name="theme-color" content="#25307a">
+<meta name="application-version" content="1.1.0">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wanderly">
+<meta property="og:title" content="Wanderly – Explore more">
+<meta property="og:description" content="Plan Indian getaways door to door: dates, destinations, commute options, packing lists and cost splitting.">
+<meta property="og:image" content="/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<style>
+/* Layout: an indigo "booking counter" band with tabs and the preference form; results below are train-ticket cards with a perforated stub. Other tabs reuse the same surfaces. */
+:root{
+  --bg:#f3f4f9; --surface:#ffffff; --ink:#151a33; --muted:#5b6283; --line:#dcdfec;
+  --indigo:#25307a; --indigo-ink:#ffffff; --band-muted:#c3c8ec;
+  --marigold:#e8a11c; --marigold-ink:#2a1d00;
+  --good:#1f8a5b; --ok:#b07a0c; --bad:#c2413a;
+  --chip:#eceefa; --journey:#eef0fb; --range:#fcecc8; --rec:#fff6e0;
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e1222; --surface:#171c33; --ink:#e8eaf6; --muted:#a1a7c6; --line:#2a3152;
+  --indigo:#1b2360; --indigo-ink:#ffffff; --band-muted:#aab1e0;
+  --marigold:#f0b23d; --marigold-ink:#241800;
+  --good:#46c08a; --ok:#e3ad44; --bad:#ec7069;
+  --chip:#222a4a; --journey:#1e2442; --range:#3d3218; --rec:#2e2815; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1222; --surface:#171c33; --ink:#e8eaf6; --muted:#a1a7c6; --line:#2a3152;
+  --indigo:#1b2360; --indigo-ink:#ffffff; --band-muted:#aab1e0;
+  --marigold:#f0b23d; --marigold-ink:#241800;
+  --good:#46c08a; --ok:#e3ad44; --bad:#ec7069;
+  --chip:#222a4a; --journey:#1e2442; --range:#3d3218; --rec:#2e2815; color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,h4,h5{font-family:var(--display);text-wrap:balance;margin:0}
+button{font:inherit}
+select:focus-visible,input:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--marigold);outline-offset:2px}
+
+.band{background:var(--indigo);color:var(--indigo-ink);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:24px}
+.brand{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.brand h1{font-size:clamp(28px,5vw,40px);font-weight:800;letter-spacing:-.01em}
+.brand h1 span{color:var(--marigold)}
+.brand p{margin:0;color:var(--band-muted);max-width:56ch}
+.tabs{display:flex;gap:6px;margin-top:18px;overflow-x:auto;padding-bottom:2px}
+.tabs a{color:var(--band-muted);text-decoration:none;font-weight:600;font-size:14px;padding:8px 14px;border-radius:999px;white-space:nowrap;border:1px solid rgba(255,255,255,.18)}
+.tabs a[aria-current=page]{background:var(--marigold);border-color:var(--marigold);color:var(--marigold-ink)}
+.tabs .count{font-family:var(--mono);font-size:12px;margin-left:4px}
+
+form{margin-top:20px;display:grid;grid-template-columns:repeat(12,1fr);gap:16px 18px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0;grid-column:span 4}
+.f-wide{grid-column:span 8}.f-full{grid-column:1 / -1}
+@media (max-width:820px){.field{grid-column:span 6}.f-wide,.f-full{grid-column:1 / -1}}
+@media (max-width:520px){.field{grid-column:1 / -1}}
+.lbl{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--band-muted)}
+select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid transparent;border-radius:8px;padding:10px 12px;width:100%;min-height:52px}
+.seg{display:flex;background:rgba(255,255,255,.1);border-radius:10px;padding:4px;gap:4px;min-height:52px}
+.seg button{flex:1;font-weight:600;border:0;border-radius:7px;padding:8px 10px;background:transparent;color:var(--indigo-ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--marigold);color:var(--marigold-ink)}
+.rangeRow{display:flex;align-items:center;gap:12px;min-height:52px}
+.rangeRow input{flex:1;accent-color:var(--marigold);min-width:0}
+.rangeVal{font-family:var(--mono);font-size:14px;background:rgba(255,255,255,.12);padding:6px 10px;border-radius:7px;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font-size:14px;border:1px solid rgba(255,255,255,.28);background:transparent;color:var(--indigo-ink);border-radius:999px;padding:6px 14px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--marigold);border-color:var(--marigold);color:var(--marigold-ink);font-weight:600}
+.hint{font-size:12.5px;color:var(--band-muted)}
+
+/* date range picker */
+.f-dates{position:relative}
+.datebar{display:grid;grid-template-columns:1fr 1fr auto;background:var(--surface);border-radius:8px;overflow:hidden;min-height:52px}
+.datebar button{text-align:left;border:0;background:transparent;color:var(--ink);padding:6px 14px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:1px;border-right:1px solid var(--line);min-width:0}
+.datebar button small{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.datebar button strong{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.datebar button.active{box-shadow:inset 0 -3px 0 var(--marigold)}
+.datebar .nn{display:flex;align-items:center;padding:0 14px;font-family:var(--mono);font-size:13px;color:var(--muted);white-space:nowrap}
+.cal{position:absolute;top:calc(100% + 8px);left:0;z-index:20;background:var(--surface);color:var(--ink);border-radius:12px;box-shadow:0 18px 50px rgba(8,12,40,.35);padding:16px;width:min(660px,calc(100vw - 32px))}
+.calhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.calhead p{margin:0;font-size:14px;font-weight:600;text-align:center}
+.navbtn{font-size:18px;width:38px;height:38px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;flex:none}
+.navbtn:disabled{opacity:.3;cursor:default}
+.months{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media (max-width:600px){.months{grid-template-columns:1fr}.months .m2{display:none}}
+.month h5{font-size:15px;margin:0 0 6px;text-align:center}
+.grid7{display:grid;grid-template-columns:repeat(7,1fr);row-gap:2px}
+.grid7 .wd{font-size:11px;text-align:center;color:var(--muted);padding:4px 0}
+.day{position:relative;font-size:14px;height:38px;border:0;background:transparent;color:var(--ink);cursor:pointer;border-radius:8px;font-variant-numeric:tabular-nums}
+.day:hover:not(:disabled){box-shadow:inset 0 0 0 1px var(--marigold)}
+.day:disabled{color:var(--muted);opacity:.4;cursor:default}
+.day.today{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.day.hol::after{content:"";position:absolute;bottom:4px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--bad)}
+.day.inrange{background:var(--range);border-radius:0}
+.day.start,.day.end{background:var(--marigold);color:var(--marigold-ink);font-weight:700}
+.day.start{border-radius:8px 0 0 8px}.day.end{border-radius:0 8px 8px 0}.day.start.end{border-radius:8px}
+.calfoot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.calfoot .legend{font-size:12px;color:var(--muted);width:100%}
+.calfoot .legend i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--bad);margin-right:6px;vertical-align:1px}
+.presets{display:flex;gap:6px;flex-wrap:wrap}
+.presets button{font-size:13px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer}
+.presets button:hover{border-color:var(--marigold)}
+.btn{font-weight:600;background:var(--indigo);color:var(--indigo-ink);border:0;border-radius:8px;padding:8px 16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.btn.small{font-size:13.5px;padding:6px 12px}
+.btn:disabled{opacity:.4;cursor:default}
+/* counter */
+.stepper{display:flex;align-items:center;background:var(--surface);border-radius:8px;overflow:hidden;min-height:52px}
+.stepper button{font-size:22px;width:52px;align-self:stretch;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.stepper button:disabled{opacity:.25;cursor:default}
+.stepper output{flex:1;text-align:center;color:var(--ink);font-weight:700;font-size:17px;font-variant-numeric:tabular-nums}
+.stepper output small{font-weight:400;font-size:13px;color:var(--muted)}
+
+main{padding-block:28px 48px}
+.view-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.view-head h2{font-size:22px}
+.view-head p{margin:0;color:var(--muted);font-size:14px;max-width:70ch}
+.list{display:flex;flex-direction:column;gap:18px}
+
+.ticket{display:grid;grid-template-columns:180px 1fr;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.stub{background:var(--indigo);color:var(--indigo-ink);padding:18px 16px;display:flex;flex-direction:column;gap:12px;border-right:2px dashed var(--bg)}
+.stub .rank{font-family:var(--mono);font-size:12px;color:var(--band-muted);letter-spacing:.06em}
+.stub .match{font-family:var(--display);font-size:38px;font-weight:800;line-height:1}
+.stub .match small{font-size:14px;font-weight:500;color:var(--band-muted)}
+.kv{display:flex;flex-direction:column;gap:2px}
+.kv span:first-child{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--band-muted)}
+.kv span:last-child{font-family:var(--mono);font-size:13.5px}
+.body{padding:18px 20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start}
+.head h3{font-size:24px;font-weight:700}
+.head .state{color:var(--muted);font-size:14px}
+.headR{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pill{font-size:12px;font-weight:600;border-radius:999px;padding:4px 10px;border:1px solid currentColor;white-space:nowrap}
+.pill.good{color:var(--good)}.pill.ok{color:var(--ok)}.pill.bad{color:var(--bad)}
+.star{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:5px 12px;cursor:pointer;font-weight:600;font-size:13.5px}
+.star[aria-pressed=true]{background:var(--marigold);border-color:var(--marigold);color:var(--marigold-ink)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:12px;background:var(--chip);color:var(--ink);border-radius:6px;padding:3px 8px}
+.tags span.safe{background:transparent;border:1px solid var(--good);color:var(--good)}
+.why{margin:0;color:var(--muted);font-size:14px}
+
+.journey{background:var(--journey);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.journey h4{font-size:15px;font-weight:700}
+.scroll{overflow-x:auto}
+table.commute{border-collapse:collapse;width:100%;font-size:14px;min-width:460px}
+.commute th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;font-weight:600;padding:4px 8px}
+.commute td{padding:8px;border-top:1px solid var(--line);vertical-align:top}
+.commute td.n{font-family:var(--mono);font-size:13px;white-space:nowrap}
+.commute tr.rec td{background:var(--rec)}
+.commute .badge{font-size:11px;font-weight:700;background:var(--marigold);color:var(--marigold-ink);border-radius:5px;padding:1px 6px;margin-left:6px;letter-spacing:.03em;text-transform:uppercase}
+.commute .sub{display:block;font-size:12.5px;color:var(--muted)}
+.alt{font-size:13px;color:var(--muted);margin:0}
+.gnote{font-size:13px;margin:0;padding-left:10px;border-left:3px solid var(--indigo)}
+.live{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row > .rl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);width:84px}
+.live a,.book a{font-size:13.5px;font-weight:600;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--surface)}
+.live a.primary{background:var(--indigo);color:var(--indigo-ink);border-color:var(--indigo)}
+.live a:hover,.book a:hover{border-color:var(--marigold)}
+.live a::after,.book a::after,a.ext::after{content:" ↗";opacity:.6}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--good);margin-right:6px;vertical-align:1px}
+
+.plan{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:14px}
+.plan li{display:grid;grid-template-columns:92px 1fr;gap:10px}
+.plan b{font-family:var(--mono);font-weight:500;font-size:12.5px;color:var(--muted);padding-top:2px}
+.plan li.travel span{font-weight:600}
+.note{font-size:13px;color:var(--muted);border-left:3px solid var(--marigold);padding-left:10px}
+details.pack{border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+details.pack summary{cursor:pointer;font-weight:600;font-size:14px}
+details.pack summary span{font-family:var(--mono);font-weight:500;font-size:12.5px;color:var(--muted);margin-left:6px}
+.checks{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:6px 16px;font-size:14px}
+.checks label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+.checks input{margin-top:3px;accent-color:var(--good)}
+.checks li.perm{grid-column:1 / -1;color:var(--ink)}
+.checks li.perm b{color:var(--bad)}
+.book{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:12px}
+.copybox{width:100%;min-height:120px;font:13px/1.5 var(--mono);border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);color:var(--ink)}
+@media (max-width:640px){
+  .ticket{grid-template-columns:1fr}
+  .stub{flex-direction:row;flex-wrap:wrap;align-items:flex-end;gap:14px 20px;border-right:0;border-bottom:2px dashed var(--bg)}
+  .row > .rl{width:100%}
+  .plan li{grid-template-columns:76px 1fr}
+  .headR{align-items:flex-start}
+}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:14px;padding:28px;text-align:center;color:var(--muted)}
+
+/* long weekends */
+.lw{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.lwc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.lwc .when{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.lwc h3{font-size:19px}
+.lwc .off{display:flex;gap:8px;flex-wrap:wrap}
+.lwc .picks{font-size:13.5px;color:var(--muted);margin:0}
+.lwc .btn{align-self:flex-start;margin-top:auto}
+
+/* saved / compare */
+.cmp-wrap{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow-x:auto}
+table.cmp{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}
+.cmp th,.cmp td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.cmp td.n{font-family:var(--mono);font-size:13.5px;white-space:nowrap}
+.cmp tr:last-child td{border-bottom:0}
+.cmp td strong{font-family:var(--display);font-size:16px}
+.cmp .best{color:var(--good);font-weight:700}
+
+/* splitter */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media (max-width:820px){.split{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.panel h3{font-size:17px}
+.panel input[type=text],.panel input[type=number],.panel select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%;min-height:42px}
+.people{display:flex;flex-direction:column;gap:8px}
+.people .p{display:flex;gap:8px;align-items:center}
+.people .p button{flex:none}
+.xbtn{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:8px;width:38px;height:38px;cursor:pointer}
+.xbtn:disabled{opacity:.3;cursor:default}
+.expform{display:grid;grid-template-columns:2fr 1fr;gap:8px}
+.expform .full{grid-column:1 / -1}
+.among{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}
+.among label{display:flex;gap:6px;align-items:center}
+.exps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.exps li{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.exps li small{display:block;color:var(--muted);font-size:12.5px}
+.exps .amt{font-family:var(--mono)}
+.bal{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.bal li{display:flex;justify-content:space-between;gap:10px}
+.bal .n{font-family:var(--mono)}
+.pos{color:var(--good)}.neg{color:var(--bad)}
+.settle{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.settle li{background:var(--journey);border-radius:8px;padding:10px 12px;font-size:14.5px}
+.settle li b{font-family:var(--mono)}
+.tot{display:flex;gap:18px;flex-wrap:wrap}
+.tot div{display:flex;flex-direction:column}
+.tot span:first-child{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tot span:last-child{font-family:var(--mono);font-size:18px}
+.ex-tag{font-size:11px;font-weight:700;color:var(--ok);border:1px solid currentColor;border-radius:4px;padding:0 5px;margin-left:6px}
+.confirm{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}
+
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:18px;margin-top:36px;display:grid;gap:14px}
+.help{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.help div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.help b{font-family:var(--mono);font-size:16px;color:var(--ink);user-select:all}
+.help small{display:block;font-size:12px;color:var(--muted)}
+.help button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;font-size:12px;padding:4px 8px;cursor:pointer}
+footer h4{font-size:14px;color:var(--ink)}
+@media (prefers-reduced-motion:no-preference){.ticket{animation:in .35s ease both}@keyframes in{from{transform:translateY(6px)}to{transform:none}}}
+
+.brand{align-items:center;flex-wrap:nowrap;gap:16px}
+.brand-text{min-width:0}
+.logo{width:64px;height:64px;border-radius:16px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 6px 18px rgba(0,0,0,.35)}
+.brand-text h1{margin-bottom:4px}
+@media (max-width:520px){.logo{width:52px;height:52px;border-radius:13px}.brand{gap:12px;align-items:flex-start}}
+</style>
+</head>
+<body>
+
+
+<div class="band">
+  <div class="wrap">
+    <div class="brand">
+      <img class="logo" src="/assets/mark-96.png" srcset="/assets/mark-96.png 1x, /assets/mark-192.png 2x" width="64" height="64" alt="Wanderly logo">
+      <div class="brand-text">
+        <h1>Wanderly<span>.</span> trip finder</h1>
+        <p>Pick your dates and your people. Wanderly plans Indian getaways door to door and sends you to trusted sites to book.</p>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#plan" id="tab-plan">Plan a trip</a>
+      <a href="#weekends" id="tab-weekends">Long weekends</a>
+      <a href="#saved" id="tab-saved">Saved &amp; compare<span class="count" id="savedCount"></span></a>
+      <a href="#split" id="tab-split">Split costs</a>
+    </nav>
+    <form id="prefs" autocomplete="off">
+      <div class="field">
+        <span class="lbl" id="who-l">Who's travelling</span>
+        <div class="seg" role="group" aria-labelledby="who-l">
+          <button type="button" id="who-students" data-who="students" aria-pressed="true">Students / friends</button>
+          <button type="button" id="who-couple" data-who="couple" aria-pressed="false">Couples</button>
+        </div>
+      </div>
+      <div class="field f-wide f-dates" id="dates">
+        <span class="lbl" id="dates-l">Travel dates</span>
+        <div class="datebar" role="group" aria-labelledby="dates-l">
+          <button type="button" id="depBtn" aria-haspopup="dialog" aria-expanded="false"><small>Depart</small><strong id="depTxt">—</strong></button>
+          <button type="button" id="retBtn" aria-haspopup="dialog" aria-expanded="false"><small>Return</small><strong id="retTxt">—</strong></button>
+          <span class="nn" id="nightsTxt"></span>
+        </div>
+        <div class="cal" id="cal" role="dialog" aria-label="Choose travel dates" hidden>
+          <div class="calhead">
+            <button type="button" class="navbtn" id="calPrev" aria-label="Previous month">‹</button>
+            <p id="calHint">Pick your departure date</p>
+            <button type="button" class="navbtn" id="calNext" aria-label="Next month">›</button>
+          </div>
+          <div class="months" id="months"></div>
+          <div class="calfoot">
+            <span class="legend"><i></i><span id="calLegend">Public holiday (central government list)</span></span>
+            <div class="presets" id="presets">
+              <button type="button" id="pre-2" data-n="2">This weekend · 2N</button>
+              <button type="button" id="pre-4" data-n="4">4 nights</button>
+              <button type="button" id="pre-7" data-n="7">1 week</button>
+            </div>
+            <button type="button" class="btn" id="calDone">Done</button>
+          </div>
+        </div>
+      </div>
+      <div class="field">
+        <span class="lbl" id="pax-l">Travellers</span>
+        <div class="stepper" role="group" aria-labelledby="pax-l">
+          <button type="button" id="paxMinus" aria-label="Fewer">−</button>
+          <output id="paxVal" aria-live="polite">4</output>
+          <button type="button" id="paxPlus" aria-label="More">+</button>
+        </div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="budget">Budget per person, incl. travel</label>
+        <div class="rangeRow">
+          <input type="range" id="budget" min="3000" max="80000" step="1000" value="15000">
+          <span class="rangeVal" id="budgetVal">₹15,000</span>
+        </div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="from">Starting from</label>
+        <select id="from"></select>
+      </div>
+      <div class="field">
+        <label class="lbl" for="region">Region</label>
+        <select id="region">
+          <option value="any">Anywhere in India</option>
+          <option value="north">North</option>
+          <option value="south">South</option>
+          <option value="west">West</option>
+          <option value="east">East &amp; North-East</option>
+          <option value="islands">Islands</option>
+        </select>
+      </div>
+      <div class="field f-wide">
+        <span class="lbl" id="safe-l">Must be</span>
+        <div class="chips" id="safety" role="group" aria-labelledby="safe-l">
+          <button type="button" id="safe-sw" data-k="sw">Solo-women friendly</button>
+          <button type="button" id="safe-fam" data-k="fam">Family approved</button>
+        </div>
+        <span class="hint">Based on general traveller reputation. Always use normal precautions.</span>
+      </div>
+      <div class="field f-full">
+        <span class="lbl" id="vibe-l">Vibe (pick any)</span>
+        <div class="chips" id="vibes" role="group" aria-labelledby="vibe-l"></div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<main class="wrap">
+  <section id="v-plan">
+    <div class="view-head"><h2 id="sumTitle">Top picks</h2><p id="sumSub"></p></div>
+    <div class="list" id="list"></div>
+  </section>
+
+  <section id="v-weekends" hidden>
+    <div class="view-head"><h2>Long weekends ahead</h2><p>Central government holidays that fall next to a weekend, and how many days of leave turn them into a trip. Your state or college calendar may differ.</p></div>
+    <div class="lw" id="lwList"></div>
+  </section>
+
+  <section id="v-saved" hidden>
+    <div class="view-head"><h2>Saved trips</h2><p id="savedSub">Compared for your current dates, group and starting city.</p></div>
+    <div id="savedBody"></div>
+  </section>
+
+  <section id="v-split" hidden>
+    <div class="view-head"><h2>Split costs</h2><p>Add who paid for what during the trip. Wanderly works out the fewest payments to settle up. Saved in this browser only.</p></div>
+    <div class="split">
+      <div class="panel">
+        <h3>Add an expense</h3>
+        <div class="expform">
+          <input type="text" id="exDesc" placeholder="What was it? e.g. Homestay" aria-label="Expense description">
+          <input type="number" id="exAmt" min="1" step="1" placeholder="₹ amount" aria-label="Amount in rupees" inputmode="numeric">
+          <label class="full" for="exBy" style="font-size:13px;color:var(--muted)">Paid by</label>
+          <select class="full" id="exBy"></select>
+          <span class="full" style="font-size:13px;color:var(--muted)">Split between</span>
+          <div class="among full" id="exAmong"></div>
+          <button type="button" class="btn full" id="exAdd" style="justify-content:center">Add expense</button>
+          <p class="alt full" id="exErr" hidden></p>
+        </div>
+        <h3>People</h3>
+        <div class="people" id="people"></div>
+        <div class="row"><button type="button" class="btn ghost small" id="addPerson">+ Add person</button></div>
+      </div>
+      <div class="panel">
+        <div class="tot" id="totals"></div>
+        <h3>Settle up</h3>
+        <ul class="settle" id="settle"></ul>
+        <h3>Balances</h3>
+        <ul class="bal" id="balances"></ul>
+        <h3>Expenses</h3>
+        <ul class="exps" id="exps"></ul>
+        <div class="confirm" id="resetRow"><button type="button" class="btn ghost small" id="resetSplit">Clear all</button></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <h4>Help on the road</h4>
+    <div class="help" id="help"></div>
+    <span><span class="dot"></span>Live buttons open real-time results on that site: trains and seats on IRCTC, flight fares on Google Flights and Skyscanner, running status on the Railways' NTES site.</span>
+    <span>Commute times, fares and trip costs on this page are estimates worked out from distance, not live data. Prices, weather and road conditions change, so check on the booking site before you pay. Wanderly has no tie-up with any of these sites.</span>
+    <span id="appVer" style="opacity:.7">Wanderly v1.1.0</span>
+  </footer>
+</main>
+
+<script>
+const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const VIBES=["Beach","Mountains","Snow","Heritage","Adventure","Spiritual","Nature","Desert","Nightlife","Offbeat"];
+/* city: [lat, lng, IATA, main railway station name] */
+const CITIES={
+ "Ahmedabad":[23.02,72.57,"AMD","Ahmedabad Jn"],"Mumbai":[19.08,72.88,"BOM","Mumbai"],"Delhi":[28.61,77.21,"DEL","New Delhi"],
+ "Bengaluru":[12.97,77.59,"BLR","KSR Bengaluru"],"Pune":[18.52,73.86,"PNQ","Pune Jn"],"Hyderabad":[17.39,78.49,"HYD","Secunderabad"],
+ "Chennai":[13.08,80.27,"MAA","Chennai Central"],"Kolkata":[22.57,88.36,"CCU","Howrah"],"Jaipur":[26.91,75.79,"JAI","Jaipur"],
+ "Chandigarh":[30.73,76.78,"IXC","Chandigarh"],"Lucknow":[26.85,80.95,"LKO","Lucknow"],"Indore":[22.72,75.86,"IDR","Indore"],
+ "Surat":[21.17,72.83,"STV","Surat"],"Vadodara":[22.31,73.18,"BDQ","Vadodara"],"Kochi":[9.93,76.27,"COK","Ernakulam"],
+ "Bhopal":[23.26,77.41,"BHO","Bhopal"],"Guwahati":[26.14,91.74,"GAU","Guwahati"],"Nagpur":[21.15,79.09,"NAG","Nagpur"],
+ "Patna":[25.59,85.14,"PAT","Patna Jn"],"Bhubaneswar":[20.30,85.82,"BBI","Bhubaneswar"],"Visakhapatnam":[17.69,83.22,"VTZ","Visakhapatnam"],
+ "Coimbatore":[11.02,76.96,"CJB","Coimbatore Jn"],"Thiruvananthapuram":[8.52,76.94,"TRV","Thiruvananthapuram Central"],"Dehradun":[30.32,78.03,"DED","Dehradun"]
+};
+/* Central government gazetted holidays (Delhi list). 2027 list from the government's published notice. */
+const HOLIDAYS={"2026-12-25":"Christmas","2027-01-26":"Republic Day","2027-03-10":"Id-ul-Fitr","2027-03-23":"Holi","2027-03-26":"Good Friday",
+ "2027-04-15":"Ram Navami","2027-04-19":"Mahavir Jayanti","2027-05-17":"Id-ul-Zuha (Bakrid)","2027-05-20":"Buddha Purnima","2027-06-16":"Muharram",
+ "2027-08-15":"Independence Day","2027-08-25":"Janmashtami","2027-10-02":"Gandhi Jayanti","2027-10-09":"Dussehra","2027-10-29":"Diwali",
+ "2027-11-14":"Guru Nanak Jayanti","2027-12-25":"Christmas"};
+
+/* best/ok months are 1-12; cost = rough ₹ per person per day at the destination [student, couple];
+   g = [lat, lng, airport IATA, rail station name or null]; last = last-mile note */
+const D=[
+ {n:"Goa",s:"Goa",r:"west",t:["Beach","Nightlife"],best:[11,12,1,2],ok:[10,3,7,8],st:5,cp:5,min:3,max:6,cost:[1600,3500],g:[15.30,74.12,"GOI","Madgaon"],air:"Goa",
+  last:"Madgaon/Thivim stations and the airports are 30–60 min from most beaches.",
+  h:["North Goa beaches: Anjuna, Vagator, Chapora Fort at sunset","Old Goa churches and Fontainhas Latin Quarter walk","South Goa calm: Palolem or Agonda","Saturday night market at Arpora or a beach shack evening","Dudhsagar falls jeep trip (Oct–May)"],
+  note:"Monsoon Goa (Jul–Aug) is lush and cheap, but sea swimming is unsafe and many shacks close."},
+ {n:"Gokarna",s:"Karnataka",r:"south",t:["Beach","Offbeat"],best:[10,11,12,1,2],ok:[3],st:5,cp:4,min:2,max:4,cost:[1200,2800],g:[14.55,74.32,"GOI","Gokarna Road"],air:"Goa",
+  last:"Gokarna Road station is 10 km from town; Goa airport is about 3 h by road.",
+  h:["Beach trek: Kudle → Om → Half Moon → Paradise","Mahabaleshwar temple and the main town","Sunset at Om Beach cliffs","Day trip to Mirjan Fort or Yana rocks"]},
+ {n:"Pondicherry",s:"Puducherry",r:"south",t:["Beach","Heritage"],best:[12,1,2,3],ok:[10,4],st:4,cp:5,min:2,max:4,cost:[1500,3500],g:[11.94,79.81,"MAA","Puducherry"],air:"Chennai",
+  last:"Chennai → Pondicherry is about 3.5 h by bus or cab along the ECR.",
+  h:["French Quarter cycle ride and Promenade walk","Auroville and the Matrimandir viewing point","Paradise Beach and Serenity Beach","Cafés of White Town"],note:"Oct–Nov gets heavy north-east monsoon rain."},
+ {n:"Varkala",s:"Kerala",r:"south",t:["Beach","Spiritual"],best:[11,12,1,2,3],ok:[10],st:4,cp:5,min:2,max:4,cost:[1400,3200],g:[8.73,76.72,"TRV","Varkala Sivagiri"],air:"Thiruvananthapuram",
+  last:"Varkala station is 3 km from the cliff; Trivandrum airport is about 1.5 h away.",
+  h:["North Cliff walk and sunset cafés","Papanasam Beach and Janardhana Swamy temple","Kappil backwater and beach","Ayurvedic massage or a yoga class"]},
+ {n:"Alleppey",s:"Kerala",r:"south",t:["Nature"],best:[11,12,1,2],ok:[9,10,3],st:3,cp:5,min:1,max:3,cost:[1800,5000],g:[9.50,76.34,"COK","Alappuzha"],air:"Kochi",
+  last:"Kochi airport → Alleppey is about 2 h by road.",
+  h:["Overnight houseboat on the backwaters","Canoe ride through narrow village canals","Marari Beach","Kerala meals on a banana leaf"],note:"Houseboats are priced per boat, so they work out cheaper for a group of 4–6."},
+ {n:"Munnar",s:"Kerala",r:"south",t:["Mountains","Nature"],best:[9,10,11,12,1,2],ok:[3,4,5],st:3,cp:5,min:2,max:4,cost:[1500,3800],g:[10.09,77.06,"COK","Aluva"],air:"Kochi",
+  last:"Aluva or Kochi → Munnar is about 4 h by bus or taxi.",
+  h:["Tea estates and the Tea Museum","Eravikulam National Park (Nilgiri tahr)","Top Station and Mattupetty Dam","Kolukkumalai sunrise jeep ride"]},
+ {n:"Coorg",s:"Karnataka",r:"south",t:["Mountains","Nature"],best:[10,11,12,1,2,3],ok:[4,5],st:3,cp:5,min:2,max:3,cost:[1500,4000],g:[12.42,75.74,"IXE","Mysuru"],air:"Mangaluru",
+  last:"Mysuru → Madikeri is about 3 h by bus; Bengaluru about 6 h.",
+  h:["Coffee plantation stay and walk","Abbey Falls and Raja's Seat sunset","Dubare elephant camp","Namdroling Golden Temple, Bylakuppe"]},
+ {n:"Hampi",s:"Karnataka",r:"south",t:["Heritage","Adventure","Offbeat"],best:[11,12,1,2],ok:[10,3],st:5,cp:4,min:2,max:3,cost:[1000,2800],g:[15.34,76.46,"HBX","Hosapete"],air:"Hubballi",
+  last:"Hosapete station is 13 km from Hampi; take an auto or local bus.",
+  h:["Virupaksha temple and Hampi Bazaar","Vittala temple and the stone chariot","Sunset from Hemakuta or Matanga Hill","Coracle ride and bouldering across the river"]},
+ {n:"Udaipur",s:"Rajasthan",r:"north",t:["Heritage"],best:[10,11,12,1,2,3],ok:[8,9],st:3,cp:5,min:2,max:4,cost:[1500,4500],g:[24.58,73.71,"UDR","Udaipur City"],air:"Udaipur",
+  last:"Udaipur City station and the airport are 15–25 min from the lake.",
+  h:["City Palace and a boat on Lake Pichola","Bagore ki Haveli dance show","Sajjangarh (Monsoon Palace) at sunset","Day trip to Kumbhalgarh fort"]},
+ {n:"Jaisalmer",s:"Rajasthan",r:"north",t:["Desert","Heritage"],best:[11,12,1,2],ok:[10,3],st:4,cp:5,min:2,max:3,cost:[1300,3800],g:[26.92,70.91,"JDH","Jaisalmer"],air:"Jodhpur",
+  last:"Jaisalmer has its own station; flights are few, so most fly to Jodhpur (about 5 h by road).",
+  h:["Living fort and Patwon ki Haveli","Gadisar Lake at sunrise","Sam or Khuri dunes camel safari and desert camp","Kuldhara abandoned village"]},
+ {n:"Jaipur",s:"Rajasthan",r:"north",t:["Heritage"],best:[10,11,12,1,2,3],ok:[8,9],st:4,cp:4,min:2,max:3,cost:[1300,3500],g:[26.91,75.79,"JAI","Jaipur"],air:"Jaipur",
+  last:"Jaipur station and airport are 20–30 min from the old city.",
+  h:["Amer Fort and Panna Meena ka Kund","Hawa Mahal, City Palace, Jantar Mantar","Nahargarh Fort sunset","Bapu and Johari bazaar shopping"]},
+ {n:"Pushkar",s:"Rajasthan",r:"north",t:["Spiritual","Desert","Offbeat"],best:[10,11,12,1,2],ok:[3],st:5,cp:3,min:1,max:3,cost:[1000,2800],g:[26.49,74.55,"JAI","Ajmer"],air:"Jaipur",
+  last:"Ajmer → Pushkar is about 30 min by bus or cab.",
+  h:["Ghats of Pushkar Lake at dusk","Brahma temple and Savitri temple ropeway","Rooftop cafés and the main bazaar","Camel Fair (Oct/Nov, dates vary)"]},
+ {n:"Rishikesh",s:"Uttarakhand",r:"north",t:["Adventure","Spiritual","Mountains"],best:[9,10,11,2,3,4],ok:[12,1,5,6],st:5,cp:4,min:2,max:4,cost:[1000,3000],g:[30.09,78.27,"DED","Haridwar"],air:"Dehradun",
+  last:"Haridwar → Rishikesh is about 45 min; Dehradun airport about 45 min.",
+  h:["White-water rafting from Shivpuri","Ganga Aarti at Triveni Ghat or Parmarth","Laxman Jhula, Ram Jhula and Beatles Ashram","Neer Garh waterfall hike or bungee at Mohan Chatti","Kunjapuri temple sunrise"],
+  note:"Rafting is usually closed July–mid September."},
+ {n:"Kasol & Parvati Valley",s:"Himachal Pradesh",r:"north",t:["Mountains","Adventure","Offbeat"],best:[3,4,5,6,9,10],ok:[11],st:5,cp:3,min:3,max:5,cost:[1100,2800],g:[32.01,77.31,"KUU","Chandigarh"],air:"Bhuntar (Kullu)",
+  last:"Delhi or Chandigarh → Bhuntar by overnight Volvo bus, then 1 h to Kasol.",
+  h:["Kasol cafés and riverside walk","Chalal and Rasol village hike","Manikaran gurudwara hot springs","Kheerganga trek with an overnight camp","Tosh and Pulga villages"]},
+ {n:"Manali",s:"Himachal Pradesh",r:"north",t:["Mountains","Snow","Adventure"],best:[3,4,5,6,10,12,1],ok:[2,11,9],st:4,cp:5,min:3,max:6,cost:[1300,3800],g:[32.24,77.19,"KUU","Chandigarh"],air:"Bhuntar (Kullu)",
+  last:"Delhi → Manali is about 12 h by overnight Volvo; Chandigarh about 8 h.",
+  h:["Old Manali, Hadimba temple and Mall Road","Solang Valley: paragliding or snow play","Atal Tunnel to Sissu","Naggar Castle and Jogini falls","Rohtang Pass (permit, roughly May–Oct)"],
+  note:"July–August brings landslide risk on the Kullu–Manali road."},
+ {n:"McLeod Ganj & Dharamshala",s:"Himachal Pradesh",r:"north",t:["Mountains","Spiritual","Adventure"],best:[3,4,5,6,9,10,11],ok:[12],st:5,cp:4,min:2,max:4,cost:[1100,3000],g:[32.24,76.32,"DHM","Pathankot"],air:"Kangra (Gaggal)",
+  last:"Pathankot → McLeod Ganj is about 4 h; Delhi → McLeod Ganj about 11 h by overnight Volvo.",
+  h:["Tsuglagkhang (Dalai Lama temple) complex","Bhagsu waterfall and cafés","Triund trek with a night under the stars","Dharamshala cricket stadium and Norbulingka"]},
+ {n:"Spiti Valley",s:"Himachal Pradesh",r:"north",t:["Mountains","Adventure","Offbeat"],best:[6,7,8,9],ok:[5,10],st:5,cp:3,min:6,max:10,cost:[1500,3500],g:[32.23,78.07,"KUU","Chandigarh"],air:"Bhuntar (Kullu)",
+  last:"Manali → Kaza is 8–10 h (Jun–Oct only), or Shimla → Kaza over 2 days via Kinnaur.",
+  h:["Drive in via Kinnaur: Sangla, Chitkul, Nako","Tabo monastery","Kaza, Key monastery and Kibber","Langza, Hikkim (world's highest post office), Komic","Chandratal lake camp"],
+  note:"Remote roads, altitude over 4,000 m. Plan an acclimatisation day and check road status."},
+ {n:"Leh–Ladakh",s:"Ladakh",r:"north",t:["Mountains","Adventure","Offbeat"],best:[6,7,8,9],ok:[5,10],st:4,cp:4,min:5,max:10,cost:[1800,4500],g:[34.15,77.58,"IXL",null],air:"Leh",flyOnly:true,
+  last:"Flying into Leh is simplest; by road it's 2 days from Manali or Srinagar.",
+  h:["Rest day in Leh to acclimatise; Shanti Stupa","Leh Palace, Thiksey and Hemis monasteries","Khardung La to Nubra Valley dunes","Pangong Tso lake overnight","Magnetic Hill and Sangam confluence"],
+  note:"Flying into Leh means 1–2 rest days before going higher."},
+ {n:"Auli",s:"Uttarakhand",r:"north",t:["Snow","Mountains","Adventure"],best:[12,1,2,3],ok:[4,5,6,10,11],st:4,cp:4,min:2,max:4,cost:[1500,4000],g:[30.53,79.57,"DED","Haridwar"],air:"Dehradun",
+  last:"Haridwar/Rishikesh → Joshimath is about 9 h by road, then the ropeway or a 30 min drive.",
+  h:["Auli ropeway from Joshimath","Skiing on the slopes (Jan–Mar)","Gorson Bugyal meadow walk","Artificial lake and Nanda Devi views"]},
+ {n:"Varanasi",s:"Uttar Pradesh",r:"north",t:["Spiritual","Heritage"],best:[10,11,12,1,2,3],ok:[],st:5,cp:3,min:2,max:3,cost:[1000,2800],g:[25.32,82.97,"VNS","Varanasi"],air:"Varanasi",
+  last:"Varanasi Jn and the airport are 20–45 min from the ghats.",
+  h:["Sunrise boat ride along the ghats","Ganga Aarti at Dashashwamedh","Old city lanes, Kashi Vishwanath and street food","Sarnath day trip"]},
+ {n:"Darjeeling",s:"West Bengal",r:"east",t:["Mountains","Heritage"],best:[3,4,5,10,11],ok:[12,2],st:3,cp:5,min:2,max:4,cost:[1300,3500],g:[27.04,88.26,"IXB","New Jalpaiguri"],air:"Bagdogra",
+  last:"NJP or Bagdogra → Darjeeling is about 3 h by shared jeep or cab.",
+  h:["Tiger Hill sunrise over Kanchenjunga","Toy train joyride to Ghum","Happy Valley tea estate","Mall Road, Keventers and Glenary's"]},
+ {n:"Gangtok & North Sikkim",s:"Sikkim",r:"east",t:["Mountains","Snow","Offbeat"],best:[3,4,5,10,11,12],ok:[2],st:3,cp:5,min:4,max:7,cost:[1600,4000],g:[27.33,88.61,"IXB","New Jalpaiguri"],air:"Bagdogra",
+  last:"NJP or Bagdogra → Gangtok is about 4 h by shared jeep or cab.",
+  h:["MG Marg and Enchey monastery","Tsomgo Lake and Baba Mandir (permit)","Lachung and Yumthang Valley (permit)","Rumtek monastery"],
+  note:"Tsomgo and North Sikkim need permits, usually arranged through a registered local operator."},
+ {n:"Shillong & Cherrapunji",s:"Meghalaya",r:"east",t:["Nature","Adventure","Offbeat"],best:[10,11,12,1,2,3,4],ok:[5,6,9],st:4,cp:5,min:3,max:5,cost:[1300,3500],g:[25.58,91.89,"GAU","Guwahati"],air:"Guwahati",
+  last:"Guwahati → Shillong is about 3 h; Cherrapunji another 1.5 h.",
+  h:["Shillong: Ward's Lake, Police Bazaar, Laitlum canyons","Double-decker living root bridge trek, Nongriat","Nohkalikai and Seven Sisters falls","Dawki's clear river and Mawlynnong village"]},
+ {n:"Andaman (Havelock & Neil)",s:"Andaman & Nicobar",r:"islands",t:["Beach","Adventure"],best:[11,12,1,2,3,4],ok:[10,5],st:3,cp:5,min:4,max:7,cost:[2500,6000],g:[11.62,92.73,"IXZ",null],air:"Port Blair",flyOnly:true,
+  last:"Fly to Port Blair; ferries to Havelock take 1.5–2.5 h.",
+  h:["Cellular Jail light and sound show, Port Blair","Ferry to Havelock (Swaraj Dweep); Radhanagar Beach","Scuba or snorkelling at Elephant Beach","Neil Island (Shaheed Dweep): natural bridge, Laxmanpur"],
+  note:"Book inter-island ferries early in peak season."},
+ {n:"Lonavala & Khandala",s:"Maharashtra",r:"west",t:["Nature","Mountains"],best:[6,7,8,9],ok:[10,11,12,1,2],st:4,cp:4,min:1,max:2,cost:[1200,3500],g:[18.75,73.41,"PNQ","Lonavala"],air:"Pune",
+  last:"Lonavala station is on the Mumbai–Pune line; most points are 10–20 min away.",
+  h:["Tiger's Leap and Rajmachi point","Bhushi dam and monsoon waterfalls","Karla and Bhaja caves","Lohagad fort trek"]},
+ {n:"Mount Abu",s:"Rajasthan",r:"west",t:["Mountains","Heritage"],best:[10,11,12,1,2,3],ok:[7,8,9],st:3,cp:4,min:1,max:3,cost:[1200,3200],g:[24.59,72.71,"UDR","Abu Road"],air:"Udaipur",
+  last:"Abu Road → Mount Abu is about 45 min by bus or taxi.",
+  h:["Dilwara Jain temples","Nakki Lake boating","Sunset Point and Guru Shikhar","Toad Rock walk"]},
+ {n:"Rann of Kutch",s:"Gujarat",r:"west",t:["Desert","Offbeat","Heritage"],best:[11,12,1,2],ok:[3,10],st:4,cp:4,min:2,max:3,cost:[1600,4500],g:[23.25,69.67,"BHJ","Bhuj"],air:"Bhuj",
+  last:"Bhuj → Dhordo (White Rann) is about 1.5 h by road.",
+  h:["White Rann at full moon or sunset, Dhordo","Kalo Dungar view of the salt desert","Craft villages: Bhujodi, Nirona","Bhuj: Aina Mahal and Prag Mahal"],
+  note:"Rann Utsav tent city runs roughly Nov–Feb; you need a permit (online or at Bhirandiyara)."}
+];
+D.push(
+ {n:"Nainital",s:"Uttarakhand",r:"north",t:["Mountains","Nature"],best:[3,4,5,6,10,11],ok:[12,1,2],st:4,cp:5,min:2,max:3,cost:[1300,3500],g:[29.38,79.45,"PGH","Kathgodam"],air:"Pantnagar",
+  last:"Kathgodam → Nainital is about 1.5 h by taxi or bus.",
+  h:["Naini Lake boating and Mall Road","Snow View Point by ropeway","Tiffin Top walk at sunrise","Day trip to Bhimtal and Sattal lakes"]},
+ {n:"Kodaikanal",s:"Tamil Nadu",r:"south",t:["Mountains","Nature"],best:[10,11,12,1,2,3,4,5],ok:[6,9],st:3,cp:5,min:2,max:3,cost:[1400,3500],g:[10.24,77.49,"IXM","Kodaikanal Road"],air:"Madurai",
+  last:"Kodaikanal Road station → town is about 2.5 h; Madurai airport about 3.5 h.",
+  h:["Cycle around Kodai Lake","Coaker's Walk and Pillar Rocks","Guna Caves and the pine forest","Dolphin's Nose trek"]},
+ {n:"Wayanad",s:"Kerala",r:"south",t:["Nature","Adventure"],best:[10,11,12,1,2,3,4,5],ok:[9],st:4,cp:5,min:2,max:3,cost:[1400,3800],g:[11.61,76.08,"CCJ","Kozhikode"],air:"Kozhikode",
+  last:"Kozhikode → Kalpetta is about 2.5 h by bus or taxi.",
+  h:["Edakkal Caves rock carvings","Chembra Peak and its heart-shaped lake (forest booking)","Banasura Sagar dam","Bamboo rafts at Kuruva island"],
+  perm:"Chembra Peak trek needs a forest department booking and closes at times; check before you go."},
+ {n:"Ziro",s:"Arunachal Pradesh",r:"east",t:["Nature","Offbeat"],best:[3,4,9,10,11],ok:[5,12],st:4,cp:4,min:3,max:4,cost:[1300,3200],g:[27.59,93.83,"HGI","Naharlagun"],air:"Itanagar (Hollongi)",
+  last:"Naharlagun or Itanagar → Ziro is about 4 h by shared Sumo.",
+  h:["Paddy fields and Apatani villages: Hong and Hari","Kile Pakho ridge walk","Ziro Festival of Music (late September)","Pine grove and Meghna cave temple"],
+  perm:"Indian visitors need an Inner Line Permit for Arunachal Pradesh. Apply online before you travel."},
+ {n:"Tawang",s:"Arunachal Pradesh",r:"east",t:["Mountains","Snow","Offbeat"],best:[3,4,5,9,10,11],ok:[12,2],st:4,cp:4,min:4,max:6,cost:[1500,3800],g:[27.59,91.86,"GAU","Guwahati"],air:"Guwahati",sw:0,
+  last:"Guwahati → Tawang over Sela Pass is 2 days by road, with a night at Dirang or Bomdila.",
+  h:["Dirang valley and hot springs","Sela Pass and lake","Tawang Monastery","Madhuri (Sangetsar) Lake; Bum La needs an army permit"],
+  perm:"Indian visitors need an Inner Line Permit for Arunachal Pradesh. Apply online before you travel."}
+);
+const PATCH={"Kasol & Parvati Valley":{sw:0,fam:0},"Spiti Valley":{sw:0,fam:0},"Gokarna":{fam:0},
+ "Leh–Ladakh":{perm:"Check whether Nubra Valley and Pangong need a permit for your dates on the Leh district e-permit portal; carry ID copies."},
+ "Gangtok & North Sikkim":{perm:"Tsomgo Lake and North Sikkim need permits, usually arranged by a registered local operator; carry photos and ID."},
+ "Rann of Kutch":{perm:"White Rann entry permit, online or at the Bhirandiyara checkpost."},
+ "Manali":{perm:"Rohtang Pass needs an online vehicle permit (roughly May–Oct)."}};
+D.forEach(d=>{Object.assign(d,PATCH[d.n]||{});if(d.sw===undefined)d.sw=1;if(d.fam===undefined)d.fam=1;d.id=d.n.toLowerCase().replace(/[^a-z]+/g,"-").replace(/^-|-$/g,"")});
+const HIGH=["spiti-valley","leh-ladakh","tawang","auli","gangtok-north-sikkim"];
+
+/* ---------- helpers ---------- */
+const today=new Date(); today.setHours(0,0,0,0);
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const parse=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const daysBetween=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
+function nextFriday(from){let d=new Date(from);while(d.getDay()!==5)d=addDays(d,1);return d}
+const maxDate=addDays(today,365);
+const $=id=>document.getElementById(id);
+const rupee=n=>"₹"+(Math.round(n/100)*100).toLocaleString("en-IN");
+const rupeeExact=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+const fmtDate=d=>d.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"});
+const hrs=h=>h<1?Math.round(h*60)+" min":(h<10?(Math.round(h*2)/2):Math.round(h))+" h";
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+const load=(k,f)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+/* ---------- state ---------- */
+const st=Object.assign({who:"students",pax:4,couples:1,dep:"",ret:"",budget:15000,from:"Ahmedabad",region:"any",vibes:[],safe:[],saved:[]},load("wanderly-prefs-v4",{}));
+if(!st.dep||parse(st.dep)<today){const f=nextFriday(addDays(today,3));st.dep=iso(f);st.ret=iso(addDays(f,4))}
+if(!st.ret||daysBetween(st.dep,st.ret)<1)st.ret=iso(addDays(parse(st.dep),4));
+if(!CITIES[st.from])st.from="Ahmedabad";
+st.pax=Math.min(20,Math.max(1,+st.pax||4));st.couples=Math.min(8,Math.max(1,+st.couples||1));
+st.saved=(st.saved||[]).filter(id=>D.some(d=>d.id===id));
+const packState=load("wanderly-pack",{});
+
+const ctxNow=()=>({m:parse(st.dep).getMonth()+1,T:daysBetween(st.dep,st.ret)});
+const pax=()=>st.who==="couple"?st.couples*2:st.pax;
+/* sharing rooms, cabs and boats makes bigger groups cheaper per head */
+const groupFactor=()=>{if(st.who==="couple")return st.couples>=2?0.92:1;const n=st.pax;return n===1?1.2:n<=3?1:n<=6?0.9:0.85};
+const whoText=()=>st.who==="couple"?(st.couples===1?"a couple":st.couples+" couples"):(st.pax===1?"solo":st.pax+" friends");
+
+Object.keys(CITIES).sort().forEach(c=>$("from").add(new Option(c,c)));
+VIBES.forEach(v=>{const b=document.createElement("button");b.type="button";b.id="vibe-"+v.toLowerCase();b.textContent=v;b.dataset.v=v;$("vibes").append(b)});
+
+function syncForm(){
+  document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.who===st.who));
+  $("budget").value=st.budget;$("from").value=st.from;$("region").value=st.region;
+  document.querySelectorAll("#vibes button").forEach(b=>b.setAttribute("aria-pressed",st.vibes.includes(b.dataset.v)));
+  document.querySelectorAll("#safety button").forEach(b=>b.setAttribute("aria-pressed",st.safe.includes(b.dataset.k)));
+  $("budgetVal").textContent=rupee(st.budget);
+  $("depTxt").textContent=fmtDate(parse(st.dep));$("retTxt").textContent=fmtDate(parse(st.ret));
+  const n=daysBetween(st.dep,st.ret);$("nightsTxt").textContent=n+" night"+(n>1?"s":"");
+  if(st.who==="couple"){
+    $("paxVal").innerHTML=st.couples+' <small>'+(st.couples===1?"couple":"couples · "+st.couples*2+" people")+'</small>';
+    $("paxMinus").disabled=st.couples<=1;$("paxPlus").disabled=st.couples>=8;
+    $("paxMinus").setAttribute("aria-label","One fewer couple");$("paxPlus").setAttribute("aria-label","One more couple");
+  }else{
+    $("paxVal").innerHTML=st.pax+' <small>'+(st.pax===1?"solo":st.pax===2?"you + 1 friend":"you + "+(st.pax-1)+" friends")+'</small>';
+    $("paxMinus").disabled=st.pax<=1;$("paxPlus").disabled=st.pax>=20;
+    $("paxMinus").setAttribute("aria-label","One fewer traveller");$("paxPlus").setAttribute("aria-label","One more traveller");
+  }
+  $("savedCount").textContent=st.saved.length?"("+st.saved.length+")":"";
+}
+
+/* ---------- calendar ---------- */
+const cal={open:false,pick:"dep",view:null};
+const monthStart=d=>new Date(d.getFullYear(),d.getMonth(),1);
+function openCal(which){cal.open=true;cal.pick=which;cal.view=monthStart(parse(st.dep));$("cal").hidden=false;drawCal()}
+function closeCal(){cal.open=false;$("cal").hidden=true;["depBtn","retBtn"].forEach(id=>{$(id).setAttribute("aria-expanded","false");$(id).classList.remove("active")})}
+function drawCal(){
+  $("depBtn").classList.toggle("active",cal.pick==="dep");$("retBtn").classList.toggle("active",cal.pick==="ret");
+  $("depBtn").setAttribute("aria-expanded",cal.pick==="dep");$("retBtn").setAttribute("aria-expanded",cal.pick==="ret");
+  $("calHint").textContent=cal.pick==="dep"?"Pick your departure date":"Now pick your return date";
+  $("calPrev").disabled=cal.view<=monthStart(today);
+  $("calNext").disabled=cal.view>=new Date(maxDate.getFullYear(),maxDate.getMonth()-1,1);
+  const dep=parse(st.dep), ret=parse(st.ret); let html="", hols=[];
+  for(let k=0;k<2;k++){
+    const m=new Date(cal.view.getFullYear(),cal.view.getMonth()+k,1);
+    html+=`<div class="month${k?" m2":""}"><h5>${MONTHS[m.getMonth()]} ${m.getFullYear()}</h5><div class="grid7">`+["Mo","Tu","We","Th","Fr","Sa","Su"].map(w=>`<span class="wd">${w}</span>`).join("");
+    const lead=(m.getDay()+6)%7; for(let i=0;i<lead;i++)html+="<span></span>";
+    const dim=new Date(m.getFullYear(),m.getMonth()+1,0).getDate();
+    for(let dd=1;dd<=dim;dd++){
+      const d=new Date(m.getFullYear(),m.getMonth(),dd), s=iso(d), cls=["day"], hol=HOLIDAYS[s];
+      if(+d===+today)cls.push("today"); if(hol){cls.push("hol");if(k===0||window.innerWidth>600)hols.push(dd+" "+MONTHS[m.getMonth()].slice(0,3)+" "+hol)}
+      if(+d===+dep)cls.push("start"); if(+d===+ret)cls.push("end"); if(d>dep&&d<ret)cls.push("inrange");
+      const dis=d<today||d>maxDate;
+      html+=`<button type="button" class="${cls.join(" ")}" data-d="${s}"${dis?" disabled":""}${hol?` title="${esc(hol)}"`:""} aria-pressed="${+d===+dep||+d===+ret}" aria-label="${d.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}${hol?", "+esc(hol):""}">${dd}</button>`;
+    }
+    html+="</div></div>";
+  }
+  $("months").innerHTML=html;
+  $("calLegend").textContent=hols.length?"Public holidays: "+hols.join(" · "):"Public holiday (central government list)";
+}
+$("months").addEventListener("click",e=>{
+  const b=e.target.closest(".day"); if(!b||b.disabled)return; const d=b.dataset.d;
+  if(cal.pick==="dep"){const len=Math.max(1,daysBetween(st.dep,st.ret));st.dep=d;if(daysBetween(st.dep,st.ret)<1)st.ret=iso(addDays(parse(d),Math.min(len,7)));cal.pick="ret"}
+  else if(daysBetween(st.dep,d)<1){st.dep=d;st.ret=iso(addDays(parse(d),1))}
+  else{st.ret=d;changed();closeCal();$("retBtn").focus();return}
+  changed();drawCal();const again=$("months").querySelector(`[data-d="${d}"]`);if(again)again.focus();
+});
+$("months").addEventListener("mouseover",e=>{
+  if(cal.pick!=="ret")return;const b=e.target.closest(".day");if(!b||b.disabled)return;
+  const h=parse(b.dataset.d),dep=parse(st.dep);if(h<=dep)return;
+  $("months").querySelectorAll(".day").forEach(x=>{const d=parse(x.dataset.d);x.classList.toggle("inrange",d>dep&&d<h);x.classList.toggle("end",+d===+h)});
+});
+$("months").addEventListener("mouseleave",()=>{if(cal.open)drawCal()});
+$("calPrev").addEventListener("click",()=>{cal.view=new Date(cal.view.getFullYear(),cal.view.getMonth()-1,1);drawCal()});
+$("calNext").addEventListener("click",()=>{cal.view=new Date(cal.view.getFullYear(),cal.view.getMonth()+1,1);drawCal()});
+$("calDone").addEventListener("click",closeCal);
+$("presets").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const n=+b.dataset.n;let d=parse(st.dep);
+  if(n===2&&d.getDay()!==5){d=nextFriday(addDays(today,1));st.dep=iso(d)}st.ret=iso(addDays(d,n));changed();closeCal()});
+$("depBtn").addEventListener("click",()=>{cal.open&&cal.pick==="dep"?closeCal():openCal("dep")});
+$("retBtn").addEventListener("click",()=>{cal.open&&cal.pick==="ret"?closeCal():openCal("ret")});
+document.addEventListener("click",e=>{if(cal.open&&!e.composedPath().includes($("dates")))closeCal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&cal.open){closeCal();$("depBtn").focus()}});
+
+/* ---------- journey & commute ---------- */
+function km(a,b){const R=6371,r=x=>x*Math.PI/180;const dLa=r(b[0]-a[0]),dLo=r(b[1]-a[1]);
+  const q=Math.sin(dLa/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(q))}
+function journey(d){
+  const c=CITIES[st.from], air=km(c,d.g), road=air*1.3, stu=st.who==="students";
+  const trainH=road/52+0.5, flyH=air/650+3+(air>1500?1.5:0), busH=road/45+0.5;
+  const fare={sl:Math.max(150,road*0.45),a3:Math.max(400,road*1.2),a2:Math.max(600,road*1.75),bus:Math.max(250,road*1.7),fly:3200+air*3.2};
+  const hasTrain=!!d.g[3]&&!d.flyOnly, hasFly=c[2]!==d.g[2]&&air>250, hasBus=!d.flyOnly&&road<1500;
+  let k,txt,h,cost,alt=null;
+  if(air<40){k="Local";txt="It's next door, take a cab or local bus";h=1.5;cost=300}
+  else if(d.flyOnly||!hasTrain){k="Flight";txt="Fly "+c[2]+" → "+d.g[2];h=flyH+(d.flyOnly&&air>1500?0.5:0);cost=fare.fly+(d.g[2]==="IXZ"?1500:0);
+    if(d.g[2]==="IXL")alt="Road option: overland via Manali or Srinagar over 2+ days (Jun–Sep).";}
+  else if(road<380){k="Train / bus";txt="Day train or AC bus to "+d.g[3];h=trainH;cost=stu?fare.sl:fare.a3}
+  else if(road<1300||(stu&&road<1900)){k="Overnight train";txt="Overnight train "+c[3]+" → "+d.g[3];h=trainH;cost=stu?fare.sl:fare.a3;
+    if(hasFly&&road>900)alt="Short on time? Flying "+c[2]+" → "+d.g[2]+" takes about "+hrs(flyH)+" door to door.";}
+  else{k="Flight";txt="Fly "+c[2]+" → "+d.g[2];h=flyH;cost=fare.fly;
+    if(hasTrain)alt="Budget option: the train takes about "+hrs(trainH)+" but costs far less.";}
+  return {k,txt,h,cost,alt,air,road,trainH,flyH,busH,fare,hasTrain,hasFly,hasBus};
+}
+function legs(j,T){const overnight=j.k==="Overnight train"||j.h>11;return {overnight,n:overnight?T-1:T}}
+function commuteRows(d,j){
+  const c=CITIES[st.from], rows=[], stu=st.who==="students";
+  if(j.k==="Local")return [{rec:true,mode:"Cab or local bus",sub:"Under 40 km away",time:"~1–2 h",fare:"₹100–₹800"}];
+  if(j.hasTrain)rows.push({rec:j.k!=="Flight",mode:"Train",sub:c[3]+" → "+d.g[3]+(stu?" · sleeper suits groups":" · 3AC or 2AC for comfort"),time:"~"+hrs(j.trainH),fare:"SL "+rupee(j.fare.sl)+" · 3A "+rupee(j.fare.a3)+" · 2A "+rupee(j.fare.a2)});
+  if(j.hasBus)rows.push({rec:false,mode:"AC sleeper bus",sub:"Volvo or private operators via redBus",time:"~"+hrs(j.busH),fare:rupee(j.fare.bus*0.8)+"–"+rupee(j.fare.bus*1.3)});
+  if(j.hasFly)rows.push({rec:j.k==="Flight",mode:"Flight",sub:c[2]+" → "+d.g[2]+(j.air>1500?" · one stop is common":"")+" · time includes airport transfers",time:"~"+hrs(j.flyH),fare:rupee(j.fare.fly*0.75)+"–"+rupee(j.fare.fly*1.5)});
+  return rows;
+}
+
+/* ---------- live links ---------- */
+const enc=encodeURIComponent;
+const yymmdd=s=>s.slice(2,4)+s.slice(5,7)+s.slice(8,10);
+function liveLinks(d,j){
+  const c=CITIES[st.from], P=Math.min(pax(),9), out=[];
+  if(j.hasTrain)out.push(["Trains",[["Live trains & seats · IRCTC","https://www.irctc.co.in/nget/train-search",j.k!=="Flight"],
+    ["Trains "+c[3]+" → "+d.g[3]+" · Google","https://www.google.com/search?q="+enc("trains from "+c[3]+" to "+d.g[3])],
+    ["Live running status · NTES","https://enquiry.indianrail.gov.in/mntes/"]]]);
+  if(j.hasFly)out.push(["Flights",[["Live fares · Google Flights","https://www.google.com/travel/flights?q="+enc("Flights from "+c[2]+" to "+d.g[2]+" on "+st.dep+" returning "+st.ret+" "+P+" adult"+(P>1?"s":"")),j.k==="Flight"],
+    ["Live fares · Skyscanner","https://www.skyscanner.co.in/transport/flights/"+c[2].toLowerCase()+"/"+d.g[2].toLowerCase()+"/"+yymmdd(st.dep)+"/"+yymmdd(st.ret)+"/?adultsv2="+P]]]);
+  if(j.hasBus)out.push(["Buses",[["Live buses · redBus","https://www.redbus.in/"]]]);
+  return out;
+}
+function stayLinks(d,checkin,checkout){
+  const dest=d.n.split(/[(&–]/)[0].trim(), ci=iso(checkin), co=iso(checkout), P=pax(), rooms=st.who==="couple"?st.couples:Math.max(1,Math.ceil(P/2));
+  const bk=["Booking.com","https://www.booking.com/searchresults.html?ss="+enc(dest+", India")+"&checkin="+ci+"&checkout="+co+"&group_adults="+P+"&no_rooms="+rooms];
+  const ab=["Airbnb","https://www.airbnb.co.in/s/"+enc(dest+", India")+"/homes?checkin="+ci+"&checkout="+co+"&adults="+Math.min(P,16)];
+  if(st.who==="couple")return [bk,ab,["MakeMyTrip holidays","https://www.makemytrip.com/holidays-india/"]];
+  return P>=5?[ab,bk,["Zostel hostels","https://www.zostel.com/"]]:[["Zostel hostels","https://www.zostel.com/"],["Hostelworld","https://www.hostelworld.com/st/hostels/asia/india/"],bk];
+}
+function groupNotes(d,j){
+  const P=pax(),out=[];
+  if(P>6&&j.hasTrain&&j.k!=="Flight")out.push("IRCTC books up to 6 passengers per ticket, so split your "+P+" into "+Math.ceil(P/6)+" bookings made at the same time.");
+  if(P>9&&j.hasFly)out.push("Flight sites search up to 9 travellers at once; for "+P+", book in two lots or ask the airline for a group fare.");
+  if(st.who==="couple"&&st.couples>=2)out.push("Travelling as "+st.couples+" couples: a villa or homestay with "+st.couples+" private rooms is often cheaper than separate hotel rooms.");
+  if(st.who!=="couple"&&P>=5)out.push("With "+P+" of you, a whole villa or homestay often costs less per head than hostel beds, and a tempo traveller beats separate cabs.");
+  if(st.who!=="couple"&&P===1)out.push("Travelling solo: hostels like Zostel make it easy to meet other travellers and find people for day trips.");
+  return out;
+}
+
+/* ---------- packing & permits ---------- */
+function packing(d,m){
+  const winter=[11,12,1,2].includes(m), monsoon=[6,7,8,9].includes(m), t=d.t, high=HIGH.includes(d.id), list=[];
+  list.push("Government photo ID (checked on trains and flights)","Phone charger and power bank","Basic medicines and ORS sachets","Some cash; UPI can be patchy in remote areas","Reusable water bottle");
+  if(t.includes("Beach"))list.push("Sunscreen and sunglasses","Flip-flops","Quick-dry clothes and swimwear");
+  if(t.includes("Mountains")||t.includes("Snow"))list.push("Warm layers for evenings","Comfortable walking shoes");
+  if(winter&&(t.includes("Mountains")||t.includes("Snow")||t.includes("Desert")))list.push("Thermal innerwear","Gloves, cap and woollen socks");
+  if(t.includes("Snow")||high)list.push("Down jacket","Lip balm and moisturiser for dry, cold air");
+  if(high)list.push("Ask a doctor about altitude sickness before you go");
+  if(monsoon)list.push("Raincoat or umbrella","Waterproof pouch for phone","Shoes with good grip");
+  if(t.includes("Desert"))list.push("Scarf or stole for sun and sand");
+  if(t.includes("Spiritual")||t.includes("Heritage"))list.push("Clothes covering shoulders and knees for temples");
+  if(t.includes("Adventure"))list.push("Small daypack","Sturdy shoes for treks");
+  return list;
+}
+
+/* ---------- scoring & itinerary ---------- */
+function score(d,ctx){
+  ctx=ctx||ctxNow(); const m=ctx.m, who=st.who;
+  const season=d.best.includes(m)?"best":d.ok.includes(m)?"ok":"off";
+  let s=season==="best"?40:season==="ok"?22:0;
+  s+=(who==="students"?d.st:d.cp)*6;
+  if(st.vibes.length){const hit=d.t.filter(t=>st.vibes.includes(t)).length;s+=hit?10+hit*5:-15}else s+=10;
+  const j=journey(d), {n}=legs(j,ctx.T);
+  if(n<1)s-=40; else if(n>=d.min&&n<=d.max)s+=10; else s-=Math.min(15,Math.abs(n<d.min?d.min-n:n-d.max)*5);
+  const stayCost=d.cost[who==="students"?0:1]*groupFactor()*(Math.max(n,0)+1), est=stayCost+j.cost*2;
+  if(est<=st.budget)s+=10;else s-=Math.min(25,(est/st.budget-1)*25);
+  if(j.h>14&&n<3)s-=10;
+  return {s:Math.max(0,Math.min(100,Math.round(s))),season,est,stayCost,j,n};
+}
+const passesFilters=d=>(st.region==="any"||d.r===st.region)&&st.safe.every(k=>d[k]);
+function topPicks(ctx,count){return D.filter(passesFilters).map(d=>({d,...score(d,ctx)})).filter(x=>x.season!=="off").sort((a,b)=>b.s-a.s).slice(0,count)}
+
+function itinerary(d,j){
+  const T=daysBetween(st.dep,st.ret), {overnight,n}=legs(j,T), dep=parse(st.dep), ret=parse(st.ret), long=j.h>14, rows=[];
+  const arrive=overnight?addDays(dep,1):dep;
+  rows.push({travel:true,label:fmtDate(dep),txt:(long?"Around midday: ":overnight?"Evening: ":"Morning: ")+j.txt+" (about "+hrs(j.h)+")"+(overnight?". Sleep on board, arrive next morning.":". Check in by afternoon.")});
+  const h=d.h;
+  if(n<1)rows.push({label:fmtDate(arrive),txt:"These dates leave no night here once you add the journey. Push the return date out, or pick somewhere closer."});
+  else for(let i=0;i<=n;i++){
+    const day=addDays(arrive,i); let t;
+    if(i===0)t=(overnight?"Arrive, freshen up, then ":"Settle in, then ")+h[0].charAt(0).toLowerCase()+h[0].slice(1);
+    else if(i===n)t=(h[i]&&n<3?h[i]+", then ":"Slow morning, local food and shopping, then ")+"check out";
+    else t=h[i]||h[(i%(h.length-1))+1]||"Free day to explore at your own pace";
+    const hol=HOLIDAYS[iso(day)]; rows.push({label:fmtDate(day),txt:t+(hol?" ("+hol+": expect crowds)":"")});
+  }
+  const back=j.k==="Flight"?"Fly back":j.k==="Overnight train"?"Overnight train back":j.k==="Local"?"Head back":"Train or bus back";
+  rows.push({travel:true,label:fmtDate(ret),txt:back+" to "+st.from+(overnight?", home "+fmtDate(addDays(ret,1))+" morning":", home by night")});
+  return {rows,checkin:arrive,checkout:ret};
+}
+function shareText(d,x,it){
+  const lines=[d.n+" trip ("+d.s+")",fmtDate(parse(st.dep))+" → "+fmtDate(parse(st.ret))+" · "+whoText()+" from "+st.from,
+    "Getting there: "+x.j.txt+", about "+hrs(x.j.h),"","Plan:"];
+  it.rows.forEach(r=>lines.push("• "+r.label+": "+r.txt));
+  lines.push("","Rough cost: "+rupee(x.est)+" per person"+(pax()>1?", "+rupee(x.est*pax())+" for the group":"")+" (estimate)");
+  if(d.perm)lines.push("Permits: "+d.perm);
+  lines.push("","Planned with Wanderly");
+  return lines.join("\n");
+}
+
+/* ---------- plan view ---------- */
+const a=(t,u,p)=>`<a href="${esc(u)}" target="_blank" rel="noopener"${p?' class="primary"':""}>${esc(t)}</a>`;
+let lastPicks=[];
+function renderPlan(){
+  const ctx=ctxNow(), pool=topPicks(ctx,6), P=pax(); lastPicks=pool;
+  $("sumTitle").textContent="Top picks for "+MONTHS[ctx.m-1];
+  $("sumSub").textContent=fmtDate(parse(st.dep))+" → "+fmtDate(parse(st.ret))+" · "+ctx.T+" nights · "+whoText()+" from "+st.from;
+  const list=$("list");
+  if(!pool.length){list.innerHTML='<div class="empty">Nothing matches these filters in '+MONTHS[ctx.m-1]+'. Try “Anywhere in India”, fewer “Must be” filters, or different dates.</div>';return}
+  list.innerHTML=pool.map((x,i)=>{
+    const d=x.d,j=x.j,n=x.n,it=itinerary(d,j),L=liveLinks(d,j),S=stayLinks(d,it.checkin,it.checkout),G=groupNotes(d,j),C=commuteRows(d,j);
+    const pk=packing(d,ctx.m), done=packState[d.id]||[], saved=st.saved.includes(d.id);
+    const seasonPill=x.season==="best"?'<span class="pill good">Best season</span>':'<span class="pill ok">Okay season</span>';
+    const fit=n<1?"too far for these dates":(n<d.min)?n+" night"+(n>1?"s":"")+" there; ideally "+d.min+"+":(n>d.max)?n+" nights there; most people need "+d.max+" or fewer":n+" night"+(n>1?"s":"")+" there, a good length";
+    const matched=d.t.filter(t=>st.vibes.includes(t));
+    const why=[matched.length?"Matches "+matched.join(", ").toLowerCase():null,(st.who==="students"?d.st:d.cp)>=5?(st.who==="students"?"a backpacker favourite":"very couple friendly"):null,fit].filter(Boolean).join(" · ");
+    const wa="https://wa.me/?text="+enc(shareText(d,x,it));
+    return `<article class="ticket" data-id="${d.id}">
+      <div class="stub">
+        <span class="rank">PICK ${String(i+1).padStart(2,"0")}</span>
+        <div class="match">${x.s}<small>% match</small></div>
+        <div class="kv"><span>Per person</span><span>${rupee(x.est)}</span></div>
+        ${P>1?`<div class="kv"><span>Group of ${P}</span><span>${rupee(x.est*P)}</span></div>`:""}
+        <div class="kv"><span>Travel, return</span><span>${rupee(j.cost*2)}</span></div>
+        <div class="kv"><span>Stay &amp; food</span><span>${rupee(x.stayCost)}</span></div>
+        <div class="kv"><span>Journey</span><span>~${hrs(j.h)}</span></div>
+      </div>
+      <div class="body">
+        <div class="head"><div><h3>${esc(d.n)}</h3><div class="state">${esc(d.s)} · ${Math.round(j.road/10)*10} km by road from ${esc(st.from)}</div></div>
+          <div class="headR"><button type="button" class="star" data-act="save" aria-pressed="${saved}">${saved?"★ Saved":"☆ Save"}</button>
+          <div class="pills">${seasonPill}${n<1?'<span class="pill bad">Too far for these dates</span>':x.est>st.budget?'<span class="pill bad">Above budget</span>':""}</div></div></div>
+        <div class="tags">${d.t.map(t=>"<span>"+t+"</span>").join("")}${d.sw?'<span class="safe">Solo-women friendly</span>':""}${d.fam?'<span class="safe">Family approved</span>':""}</div>
+        <p class="why">${esc(why.charAt(0).toUpperCase()+why.slice(1))}.</p>
+
+        <div class="journey">
+          <h4>Commute options</h4>
+          <div class="scroll"><table class="commute"><thead><tr><th>Mode</th><th>Time</th><th>Fare per person, one way</th></tr></thead><tbody>
+            ${C.map(r=>`<tr${r.rec?' class="rec"':""}><td><b>${esc(r.mode)}</b>${r.rec?'<span class="badge">Suggested</span>':""}<span class="sub">${esc(r.sub)}</span></td><td class="n">${esc(r.time)}</td><td class="n">${esc(r.fare)}</td></tr>`).join("")}
+          </tbody></table></div>
+          <p class="alt">Estimated from distance. Tap a live button for the actual trains, flights, timings and seats on your dates.</p>
+          ${j.alt?`<p class="alt">${esc(j.alt)}</p>`:""}
+          <p class="alt">${esc(d.last)}</p>
+          ${G.map(g=>`<p class="gnote">${esc(g)}</p>`).join("")}
+          <div class="live">${L.map(([lab,ls])=>`<div class="row"><span class="rl"><span class="dot"></span>${lab}</span>${ls.map(l=>a(l[0],l[1],l[2])).join("")}</div>`).join("")}</div>
+        </div>
+
+        <ul class="plan">${it.rows.map(r=>`<li${r.travel?' class="travel"':""}><b>${esc(r.label)}</b><span>${esc(r.txt)}</span></li>`).join("")}</ul>
+        ${d.note?`<div class="note">${esc(d.note)}</div>`:""}
+        <details class="pack"><summary>Packing &amp; permits<span>${done.filter(k=>k<pk.length).length}/${pk.length} packed</span></summary>
+          <ul class="checks">${d.perm?`<li class="perm"><b>Permit:</b> ${esc(d.perm)}</li>`:""}${pk.map((p,k)=>`<li><label><input type="checkbox" id="pk-${d.id}-${k}" data-k="${k}"${done.includes(k)?" checked":""}> ${esc(p)}</label></li>`).join("")}</ul>
+        </details>
+        <div class="book">
+          <div class="row"><span class="rl">Stay</span>${S.map(([t,u])=>a(t,u)).join("")}</div>
+          <div class="row"><span class="rl">Share</span><a class="btn small ext" href="${esc(wa)}" target="_blank" rel="noopener">Send on WhatsApp</a><button type="button" class="btn ghost small" data-act="copy">Copy plan</button></div>
+          <textarea class="copybox" readonly hidden aria-label="Trip plan text to copy"></textarea>
+        </div>
+      </div>
+    </article>`}).join("");
+}
+$("list").addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]"); if(!b)return; const card=b.closest(".ticket"), id=card.dataset.id;
+  if(b.dataset.act==="save"){toggleSave(id);const on=st.saved.includes(id);b.setAttribute("aria-pressed",on);b.textContent=on?"★ Saved":"☆ Save";return}
+  if(b.dataset.act==="copy"){
+    const x=lastPicks.find(p=>p.d.id===id), text=shareText(x.d,x,itinerary(x.d,x.j)), box=card.querySelector(".copybox");
+    const fallback=()=>{box.value=text;box.hidden=false;box.focus();box.select();b.textContent="Select all and copy"};
+    try{navigator.clipboard.writeText(text).then(()=>{b.textContent="Copied";setTimeout(()=>b.textContent="Copy plan",1800)},fallback)}catch(err){fallback()}
+  }
+});
+$("list").addEventListener("change",e=>{
+  const c=e.target; if(c.type!=="checkbox")return; const card=c.closest(".ticket"), id=card.dataset.id;
+  const set=new Set(packState[id]||[]); c.checked?set.add(+c.dataset.k):set.delete(+c.dataset.k); packState[id]=[...set]; save("wanderly-pack",packState);
+  const total=card.querySelectorAll(".checks input").length; card.querySelector("summary span").textContent=card.querySelectorAll(".checks input:checked").length+"/"+total+" packed";
+});
+function toggleSave(id){st.saved=st.saved.includes(id)?st.saved.filter(x=>x!==id):[...st.saved,id];save("wanderly-prefs-v4",st);syncForm()}
+
+/* ---------- long weekends ---------- */
+function longWeekends(){
+  const out=[];
+  Object.entries(HOLIDAYS).forEach(([s,name])=>{
+    const d=parse(s), w=d.getDay(); if(d<today)return; let start,end,leave=[];
+    if(w===5){start=d;end=addDays(d,2)} else if(w===1){start=addDays(d,-2);end=d}
+    else if(w===4){start=d;end=addDays(d,3);leave=["Fri"]} else if(w===2){start=addDays(d,-3);end=d;leave=["Mon"]}
+    else if(w===3){start=d;end=addDays(d,4);leave=["Thu","Fri"]} else return;
+    if(start<today)return;
+    out.push({name,start,end,days:daysBetween(iso(start),iso(end))+1,leave});
+  });
+  return out.sort((a,b)=>a.start-b.start);
+}
+function renderWeekends(){
+  const L=longWeekends();
+  $("lwList").innerHTML=L.length?L.map((w,i)=>{
+    const picks=topPicks({m:w.start.getMonth()+1,T:w.days-1},3).map(x=>x.d.n);
+    return `<div class="lwc"><span class="when">${fmtDate(w.start)} → ${fmtDate(w.end)}</span><h3>${esc(w.name)}</h3>
+      <div class="off"><span class="pill good">${w.days} days off</span><span class="pill ${w.leave.length?"ok":"good"}">${w.leave.length?w.leave.length+" leave"+(w.leave.length>1?"s":"")+" ("+w.leave.join(" & ")+")":"No leave needed"}</span></div>
+      <p class="picks">${picks.length?"Good from "+esc(st.from)+": "+esc(picks.join(", ")):"Nothing in season matches your filters."}</p>
+      <button type="button" class="btn small" data-lw="${i}">Plan this trip</button></div>`}).join(""):'<div class="empty">No more long weekends in the holiday list yet.</div>';
+  $("lwList").onclick=e=>{const b=e.target.closest("[data-lw]");if(!b)return;const w=L[+b.dataset.lw];st.dep=iso(w.start);st.ret=iso(w.end);save("wanderly-prefs-v4",st);syncForm();location.hash="plan";route()};
+}
+
+/* ---------- saved & compare ---------- */
+function renderSaved(){
+  const ctx=ctxNow(), P=pax(); $("savedSub").textContent="Compared for "+fmtDate(parse(st.dep))+" → "+fmtDate(parse(st.ret))+", "+whoText()+" from "+st.from+".";
+  const rows=st.saved.map(id=>{const d=D.find(x=>x.id===id);return {d,...score(d,ctx)}});
+  if(!rows.length){$("savedBody").innerHTML='<div class="empty">Nothing saved yet. Tap “☆ Save” on any pick in Plan a trip to compare it here.</div>';return}
+  const cheapest=Math.min(...rows.map(r=>r.est)), fastest=Math.min(...rows.map(r=>r.j.h)), top=Math.max(...rows.map(r=>r.s));
+  $("savedBody").innerHTML=`<div class="cmp-wrap"><table class="cmp"><thead><tr><th>Destination</th><th>Match</th><th>Season in ${MONTHS[ctx.m-1]}</th><th>Getting there</th><th>Nights there</th><th>Per person</th>${P>1?"<th>Group of "+P+"</th>":""}<th></th></tr></thead><tbody>
+    ${rows.map(r=>`<tr><td><strong>${esc(r.d.n)}</strong><br><span class="alt">${esc(r.d.s)}</span></td>
+      <td class="n${r.s===top?" best":""}">${r.s}%</td>
+      <td>${r.season==="best"?'<span class="pill good">Best</span>':r.season==="ok"?'<span class="pill ok">Okay</span>':'<span class="pill bad">Off season</span>'}</td>
+      <td>${esc(r.j.k)}<br><span class="alt${r.j.h===fastest?" best":""}">~${hrs(r.j.h)}</span></td>
+      <td class="n">${r.n<1?"None":r.n}</td>
+      <td class="n${r.est===cheapest?" best":""}">${rupee(r.est)}</td>
+      ${P>1?`<td class="n">${rupee(r.est*P)}</td>`:""}
+      <td><button type="button" class="btn ghost small" data-rm="${r.d.id}">Remove</button></td></tr>`).join("")}
+    </tbody></table></div><p class="alt" style="margin-top:10px">Green marks the best match, the cheapest and the fastest journey. Change dates or group in Plan a trip and this table updates.</p>`;
+  $("savedBody").onclick=e=>{const b=e.target.closest("[data-rm]");if(!b)return;toggleSave(b.dataset.rm);renderSaved()};
+}
+
+/* ---------- expense splitter ---------- */
+let sp=load("wanderly-split",null);
+if(!sp){const n=Math.max(2,Math.min(pax(),6));sp={names:Array.from({length:n},(_,i)=>i?"Friend "+(i+1):"You"),exps:[
+  {id:1,desc:"Train tickets",amt:2400,by:0,among:[...Array(n).keys()],ex:true},{id:2,desc:"Homestay, 2 nights",amt:6000,by:1,among:[...Array(n).keys()],ex:true}]}}
+const saveSp=()=>save("wanderly-split",sp);
+function renderSplit(){
+  const N=sp.names.length, used=new Set(); sp.exps.forEach(x=>{used.add(x.by);x.among.forEach(i=>used.add(i))});
+  $("people").innerHTML=sp.names.map((n,i)=>`<div class="p"><input type="text" id="pn-${i}" data-i="${i}" value="${esc(n)}" aria-label="Name of person ${i+1}"><button type="button" class="xbtn" data-rmp="${i}" aria-label="Remove ${esc(n)}"${used.has(i)||N<=2?" disabled":""}>✕</button></div>`).join("");
+  const by=$("exBy").value; $("exBy").innerHTML=sp.names.map((n,i)=>`<option value="${i}">${esc(n)}</option>`).join(""); if(by&&+by<N)$("exBy").value=by;
+  $("exAmong").innerHTML=sp.names.map((n,i)=>`<label><input type="checkbox" id="am-${i}" value="${i}" checked> ${esc(n)}</label>`).join("");
+  const paid=Array(N).fill(0), share=Array(N).fill(0); let total=0;
+  sp.exps.forEach(x=>{total+=x.amt;paid[x.by]+=x.amt;const each=x.amt/x.among.length;x.among.forEach(i=>share[i]+=each)});
+  $("totals").innerHTML=`<div><span>Total spent</span><span>${rupeeExact(total)}</span></div><div><span>Average per person</span><span>${rupeeExact(N?total/N:0)}</span></div>`;
+  const bal=paid.map((p,i)=>p-share[i]);
+  $("balances").innerHTML=sp.names.map((n,i)=>`<li><span>${esc(n)} <span class="alt">paid ${rupeeExact(paid[i])}, share ${rupeeExact(share[i])}</span></span><span class="n ${bal[i]>0.5?"pos":bal[i]<-0.5?"neg":""}">${bal[i]>0.5?"gets "+rupeeExact(bal[i]):bal[i]<-0.5?"owes "+rupeeExact(-bal[i]):"settled"}</span></li>`).join("");
+  const cr=bal.map((b,i)=>({i,b})).filter(x=>x.b>0.5).sort((a,b)=>b.b-a.b), dr=bal.map((b,i)=>({i,b:-b})).filter(x=>x.b>0.5).sort((a,b)=>b.b-a.b), tx=[];
+  while(cr.length&&dr.length){const c=cr[0],d=dr[0],v=Math.min(c.b,d.b);tx.push([d.i,c.i,v]);c.b-=v;d.b-=v;if(c.b<0.5)cr.shift();if(d.b<0.5)dr.shift()}
+  $("settle").innerHTML=tx.length?tx.map(([f,t,v])=>`<li>${esc(sp.names[f])} pays ${esc(sp.names[t])} <b>${rupeeExact(v)}</b></li>`).join(""):'<li>Everyone is square.</li>';
+  $("exps").innerHTML=sp.exps.length?sp.exps.map(x=>`<li><span>${esc(x.desc)}${x.ex?'<span class="ex-tag">EXAMPLE</span>':""}<small>Paid by ${esc(sp.names[x.by])} · split ${x.among.length===N?"between everyone":"between "+x.among.map(i=>esc(sp.names[i])).join(", ")}</small></span><span class="amt">${rupeeExact(x.amt)}</span><button type="button" class="xbtn" data-rmx="${x.id}" aria-label="Delete ${esc(x.desc)}">✕</button></li>`).join(""):'<li><span class="alt">No expenses yet. Add the first one on the left.</span></li>';
+}
+$("exAdd").addEventListener("click",()=>{
+  const desc=$("exDesc").value.trim()||"Expense", amt=Math.round(+$("exAmt").value), among=[...$("exAmong").querySelectorAll("input:checked")].map(c=>+c.value);
+  const err=$("exErr"); err.hidden=true;
+  if(!(amt>0)){err.textContent="Enter an amount in rupees.";err.hidden=false;return}
+  if(!among.length){err.textContent="Tick at least one person to split between.";err.hidden=false;return}
+  sp.exps=sp.exps.filter(x=>!x.ex); sp.exps.push({id:Date.now(),desc,amt,by:+$("exBy").value,among}); saveSp();
+  $("exDesc").value="";$("exAmt").value="";renderSplit();
+});
+$("people").addEventListener("input",e=>{const i=e.target.dataset.i;if(i===undefined)return;sp.names[+i]=e.target.value||"Person "+(+i+1);saveSp();
+  const by=$("exBy").options[+i];if(by)by.textContent=sp.names[+i];});
+$("people").addEventListener("change",()=>renderSplit());
+$("people").addEventListener("click",e=>{const b=e.target.closest("[data-rmp]");if(!b||b.disabled)return;const i=+b.dataset.rmp;sp.names.splice(i,1);
+  sp.exps.forEach(x=>{if(x.by>i)x.by--;x.among=x.among.map(k=>k>i?k-1:k)});saveSp();renderSplit()});
+$("addPerson").addEventListener("click",()=>{sp.names.push("Friend "+(sp.names.length+1));saveSp();renderSplit();const inp=$("pn-"+(sp.names.length-1));if(inp){inp.focus();inp.select()}});
+$("exps").addEventListener("click",e=>{const b=e.target.closest("[data-rmx]");if(!b)return;sp.exps=sp.exps.filter(x=>String(x.id)!==b.dataset.rmx);saveSp();renderSplit()});
+$("resetRow").addEventListener("click",e=>{
+  const r=$("resetRow");
+  if(e.target.id==="resetSplit"){r.innerHTML='<span>Clear every expense and name?</span><button type="button" class="btn small" id="resetYes">Yes, clear</button><button type="button" class="btn ghost small" id="resetNo">Cancel</button>';$("resetNo").focus()}
+  else if(e.target.id==="resetYes"){const n=Math.max(2,Math.min(pax(),8));sp={names:Array.from({length:n},(_,i)=>i?"Friend "+(i+1):"You"),exps:[]};saveSp();renderSplit();r.innerHTML='<button type="button" class="btn ghost small" id="resetSplit">Clear all</button>'}
+  else if(e.target.id==="resetNo"){r.innerHTML='<button type="button" class="btn ghost small" id="resetSplit">Clear all</button>'}
+});
+
+/* ---------- help numbers ---------- */
+const HELP=[["112","All emergencies"],["108","Ambulance"],["1091","Women helpline"],["139","Rail Madad (train help)"],["1800-11-1363","Tourist helpline, toll-free"]];
+$("help").innerHTML=HELP.map(([n,l],i)=>`<div><span><b>${n}</b><small>${l}</small></span><button type="button" id="help-${i}" data-n="${n}">Copy</button></div>`).join("");
+$("help").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  try{navigator.clipboard.writeText(b.dataset.n).then(()=>{b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1500)},()=>{b.textContent="Select it"})}catch(err){b.textContent="Select it"}});
+
+/* ---------- routing & events ---------- */
+const VIEWS=["plan","weekends","saved","split"];
+function view(){const h=location.hash.slice(1);return VIEWS.includes(h)?h:"plan"}
+function route(){
+  const v=view();
+  VIEWS.forEach(x=>{$("v-"+x).hidden=x!==v;const t=$("tab-"+x);if(x===v)t.setAttribute("aria-current","page");else t.removeAttribute("aria-current")});
+  $("prefs").hidden=!(v==="plan"||v==="weekends"||v==="saved");
+  if(v==="plan")renderPlan(); else if(v==="weekends")renderWeekends(); else if(v==="saved")renderSaved(); else renderSplit();
+}
+function changed(){save("wanderly-prefs-v4",st);syncForm();route()}
+window.addEventListener("hashchange",route);
+document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{st.who=b.dataset.who;changed()}));
+$("vibes").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const v=b.dataset.v;st.vibes=st.vibes.includes(v)?st.vibes.filter(x=>x!==v):[...st.vibes,v];changed()});
+$("safety").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.k;st.safe=st.safe.includes(k)?st.safe.filter(x=>x!==k):[...st.safe,k];changed()});
+$("paxMinus").addEventListener("click",()=>{if(st.who==="couple")st.couples=Math.max(1,st.couples-1);else st.pax=Math.max(1,st.pax-1);changed()});
+$("paxPlus").addEventListener("click",()=>{if(st.who==="couple")st.couples=Math.min(8,st.couples+1);else st.pax=Math.min(20,st.pax+1);changed()});
+$("budget").addEventListener("input",()=>{st.budget=+$("budget").value;changed()});
+["from","region"].forEach(id=>$(id).addEventListener("input",()=>{st[id]=$(id).value;changed()}));
+$("prefs").addEventListener("submit",e=>e.preventDefault());
+syncForm();route();
+/* Service worker: makes Wanderly installable and usable offline. */
+if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){
+  addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
+}
+/* Vercel Web Analytics (starts reporting once enabled in the Vercel dashboard). */
+window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
