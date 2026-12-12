@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.7.3
+- Added a privacy policy page at /privacy (needed by Google to publish the sign-in to everyone) and a footer link to it.
+
 ## 1.7.2
 - Google client ID added, so "Sign in with Google" is switched on.
 
