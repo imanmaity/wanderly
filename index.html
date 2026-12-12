@@ -6,7 +6,7 @@
 <title>Wanderly – Explore more | India trip planner</title>
 <meta name="description" content="Wanderly is a trip planner for India for students, friend groups and couples. Pick dates, set who is going and get ranked destinations with a dated itinerary, train, bus and flight options with estimated times and fares, packing and permit checklists, a long-weekend finder and a group expense splitter.">
 <meta name="theme-color" content="#12260f">
-<meta name="application-version" content="1.7.3">
+<meta name="application-version" content="1.7.4">
 <meta name="google-client-id" content="37354439410-mqh4g7cvk6jsh8sklvl8go7dicehoili.apps.googleusercontent.com">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-32.png">
@@ -742,7 +742,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
     <span>Commute times, fares and trip costs on this page are estimates worked out from distance, not live data. Prices, weather and road conditions change, so check on the booking site before you pay. Wanderly has no tie-up with any of these sites.</span>
     <span>Signing in with Google is optional. If you do, your trips sync through a hidden app folder in your own Google Drive; nothing is stored on a Wanderly server.</span>
     <span><a class="ext" href="/privacy">Privacy policy</a></span>
-    <span id="appVer" style="opacity:.7">Wanderly v1.7.3</span>
+    <span id="appVer" style="opacity:.7">Wanderly v1.7.4</span>
   </footer>
 </main>
 
@@ -1729,22 +1729,44 @@ function loadGIS(){
   return sync.gis=new Promise((res,rej)=>{
     if(window.google&&google.accounts&&google.accounts.oauth2)return res();
     const s=document.createElement("script");s.src="https://accounts.google.com/gsi/client";s.async=true;
-    s.onload=()=>res();s.onerror=()=>{sync.gis=null;rej(new Error("Could not load Google sign-in. Check your connection."))};
+    s.onload=()=>res();s.onerror=()=>{sync.gis=null;rej(new Error("Could not load Google sign-in. Check your connection, and turn off ad or tracker blocking for this site if it is on."))};
     document.head.appendChild(s);
   });
 }
-async function signIn(){
+const gisReady=()=>!!(window.google&&google.accounts&&google.accounts.oauth2);
+function onGisError(e){
+  const t=e&&e.type;
+  sync.msg=t==="popup_closed"?"Sign-in was cancelled."
+    :t==="popup_failed_to_open"?"Your browser blocked the Google window. Allow pop-ups for this site (look for the blocked pop-up icon in the address bar), then tap Sign in again."
+    :"Google sign-in could not finish"+(t?" ("+t+")":"")+". Tap Sign in again. If it keeps happening, turn off Shields or tracker blocking for this site.";
+  sync.err=true;renderAcct();
+}
+function ensureClient(){
+  if(sync.client||!GCID||!gisReady())return sync.client;
+  sync.client=google.accounts.oauth2.initTokenClient({client_id:GCID,scope:GSCOPE,callback:onToken,error_callback:onGisError});
+  return sync.client;
+}
+/* Must stay synchronous: the Google pop-up has to open straight from the tap, or browsers block it.
+   Google's script is loaded in advance (see the preload below), so the client is normally ready here. */
+function signIn(){
   if(!GCID)return;
-  try{
-    sync.msg="Opening Google…";sync.err=false;renderAcct();
-    await loadGIS();
-    if(!sync.client)sync.client=google.accounts.oauth2.initTokenClient({client_id:GCID,scope:GSCOPE,callback:onToken,
-      error_callback:e=>{sync.msg=e&&e.type==="popup_closed"?"Sign-in was cancelled.":"Google sign-in did not finish. Allow pop-ups and try again.";sync.err=true;renderAcct()}});
-    sync.client.requestAccessToken(sync.user?{prompt:"",hint:sync.user.email}:{prompt:""});
-  }catch(e){sync.msg=e.message||"Sign-in failed.";sync.err=true;renderAcct()}
+  const c=ensureClient();
+  if(!c){
+    sync.msg="Loading Google sign-in…";sync.err=false;renderAcct();
+    loadGIS().then(()=>{ensureClient();sync.msg="Google sign-in is ready. Tap Sign in again.";sync.err=false;renderAcct()},
+      e=>{sync.msg=e.message||"Could not load Google sign-in.";sync.err=true;renderAcct()});
+    return;
+  }
+  try{c.requestAccessToken(sync.user?{prompt:"",hint:sync.user.email}:{prompt:""})}
+  catch(e){sync.msg=e.message||"Sign-in failed.";sync.err=true;renderAcct();return}
+  sync.msg="Opening Google…";sync.err=false;renderAcct();
 }
 async function onToken(resp){
-  if(!resp||resp.error||!resp.access_token){sync.msg="Google sign-in was not completed.";sync.err=true;renderAcct();return}
+  if(!resp||resp.error||!resp.access_token){
+    const er=resp&&resp.error;
+    sync.msg=er==="access_denied"?"Google said no access. If the app is still in Testing, add your email under Test users in the Google Cloud console."
+      :"Google sign-in was not completed"+(er?" ("+er+")":"")+". Tap Sign in to try again.";
+    sync.err=true;renderAcct();return}
   if(!(resp.scope||"").includes("drive.appdata")){sync.msg="Drive access was not granted, so nothing can sync. Sign in again and allow it.";sync.err=true;renderAcct();return}
   sync.tok=resp.access_token;sync.exp=Date.now()+Math.max(60,(+resp.expires_in||3600)-60)*1000;
   try{
@@ -1812,7 +1834,7 @@ function applyRemote(r){
   if(conflict){sync.timer=setTimeout(()=>{syncMeta.updated=Date.now();push().catch(()=>{})},500)}
 }
 async function syncNow(first){
-  if(!syncValid()){await signIn();return}
+  if(!syncValid()){signIn();return}
   if(sync.busy)return;
   sync.busy=true;sync.msg="Syncing…";sync.err=false;renderAcct();
   try{
@@ -1867,6 +1889,7 @@ if(GCID){
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&sync.user&&syncValid()&&!sync.busy&&Date.now()-sync.lastPull>30000)syncNow()});
 }
 renderAcct();
+if(GCID){const warm=()=>loadGIS().then(ensureClient).catch(()=>{});if(document.readyState==="complete")warm();else window.addEventListener("load",warm,{once:true})}
 
 syncForm();route();
 /* Service worker: makes Wanderly installable and usable offline. */

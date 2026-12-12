@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.4
+- Fixed "Google sign-in did not finish. Allow pop-ups and try again." The Google window is now opened straight from your tap (Google's script is loaded in advance), so browsers no longer treat it as a blocked pop-up. If the first tap lands before the script has loaded, the page says so and asks for one more tap.
+- Sign-in errors are now specific: blocked pop-up, cancelled, access denied (for apps still in Testing), or an unknown Google error with its code.
+
 ## 1.7.3
 - Added a privacy policy page at /privacy (needed by Google to publish the sign-in to everyone) and a footer link to it.
 
