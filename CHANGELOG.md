@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.7.0
+- Optional "Sign in with Google": your preferences, saved trips, packing ticks, split-cost data and Budget planner destination sync across devices. The data lives in one small file in a hidden app folder in your own Google Drive (drive.appdata scope). There is no Wanderly server or database. Sign out and "Delete synced copy" are in the account panel. The button stays hidden until a Google client ID is added; see SYNC_SETUP.md.
+- Trip cards now say plainly when your dates give more nights than a place needs ("You have 4 nights here, but most people are happy with 2 to 4"), show roughly how much cutting them saves, and have a one-tap "Make it 2 nights" button. They also warn when a place needs more nights than you have, and when the journey is so long that a very short trip is mostly travelling.
+
+## 1.6.0
+- New "Budget planner" tab: search any place in India, and with your dates, nights and group it prices the whole trip in three styles (Lean, Comfortable, Premium): getting there, stay, food, local transport, activities and a buffer. It also shows commute options with live-booking buttons, where to stay, a simple timeline, season and altitude notes, and a packing list. It never suggests places.
+- Real photos for the searched place: a hero photo plus a small gallery from Wikipedia and Wikimedia Commons, each linking to its source and licence.
+- Destination photos on the "Plan a trip" cards now use standard Wikimedia sizes so they load reliably (photo cache bumped to v2).
+
 ## 1.5.0
 - Result cards: the colored strip is now a photo of the destination with a frosted-glass tab holding match %, price, travel, stay and journey time. Photos come from Wikipedia (loaded in the browser, cached, with the old gradient as fallback).
 

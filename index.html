@@ -6,7 +6,8 @@
 <title>Wanderly – Explore more | India trip planner</title>
 <meta name="description" content="Wanderly is a trip planner for India for students, friend groups and couples. Pick dates, set who is going and get ranked destinations with a dated itinerary, train, bus and flight options with estimated times and fares, packing and permit checklists, a long-weekend finder and a group expense splitter.">
 <meta name="theme-color" content="#12260f">
-<meta name="application-version" content="1.5.0">
+<meta name="application-version" content="1.7.0">
+<meta name="google-client-id" content="">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -469,6 +470,71 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   .stub-top{flex-direction:row;align-items:baseline;gap:10px}
   .ticket .stub{justify-content:space-between}.stub-pin{position:static;flex:1;justify-content:space-between}
 }
+
+/* ===== v1.6 budget planner ===== */
+#toList{position:absolute;z-index:30;left:0;right:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.4);max-height:320px;overflow:auto}
+#toList li{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:10px 12px;border-radius:8px;cursor:pointer}
+#toList li span{font-size:12.5px;color:var(--muted);white-space:nowrap}
+#toList li[aria-selected=true],#toList li:hover{background:linear-gradient(90deg,rgba(255,122,69,.22),rgba(255,77,141,.16))}
+#toList li.note{cursor:default;color:var(--muted);font-size:13px;justify-content:flex-start}
+.bp-search{display:flex;flex-direction:column;gap:12px;margin-bottom:24px;max-width:720px}
+.bp-q{font:600 15px var(--body);color:var(--ink)}
+.bp-search .combo input{min-height:58px;font-size:17px;border-radius:999px;padding-left:46px;box-shadow:var(--glass-shadow)}
+.bp-l{font-size:13px;font-weight:600;color:var(--muted)}
+.bp-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bp-chip{font:600 14px var(--body);color:var(--ink);background:color-mix(in srgb,var(--surface) 70%,transparent);border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;transition:transform .12s,background .15s,border-color .15s}
+.bp-chip:hover{transform:translateY(-1px);border-color:var(--marigold)}
+.bp-chip[aria-pressed=true]{background:linear-gradient(90deg,#d9f04a,#8fe36a);color:#172208;border-color:transparent;box-shadow:0 6px 16px rgba(143,227,106,.3)}
+.bp-chip:focus-visible{outline:3px solid var(--marigold);outline-offset:2px}
+.bp-ctl{display:flex;flex-direction:column;gap:8px}
+.bp .match{font-size:34px}
+.bp .match small{display:block;margin:4px 0 0}
+.bpt{border-collapse:collapse;width:100%;min-width:520px;font-size:14px}
+.bpt th,.bpt td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;vertical-align:top}
+.bpt th:first-child,.bpt td:first-child{text-align:left}
+.bpt thead th{font-size:13px;font-weight:600;color:var(--muted)}
+.bpt td small{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+.bpt .sel{background:color-mix(in srgb,var(--marigold) 24%,transparent)}
+.bpt tr.tot td{font-weight:700;font-size:15.5px}
+.bpt tr:last-child td{border-bottom:0}
+.bp-box{display:flex;flex-direction:column;gap:10px;min-width:0}
+.bp-box h4{font-size:15px;font-weight:700;margin:0}
+.bp-bar{display:flex;gap:2px;height:16px;border-radius:999px;overflow:hidden;background:var(--line)}
+.bp-bar i{display:block;min-width:4px}
+.bp-leg{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0;padding:0;list-style:none;font-size:13px;color:var(--muted)}
+.bp-leg li{display:flex;align-items:center;gap:6px}
+.bp-leg b{display:inline-block;width:10px;height:10px;border-radius:50%}
+.bp-notes{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.bp-notes li{font-size:13.5px;padding-left:10px;border-left:4px solid var(--marigold);border-radius:2px}
+.bp-notes li.warn{border-left-color:var(--bad)}
+.bp-gal{margin-top:24px}
+.bp-gal h3{font:600 20px var(--display);margin:0 0 12px}
+.bp-gal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.bp-gal-grid.hero{grid-template-columns:repeat(4,1fr)}
+.bp-gal figure{margin:0;aspect-ratio:4/3;border-radius:22px;overflow:hidden;background:var(--journey)}
+.bp-gal-grid.hero figure:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.bp-gal a{display:block;width:100%;height:100%}
+.bp-gal img{width:100%;height:100%;object-fit:cover;display:block}
+.bp-gal .cr{font-size:12px;color:var(--muted);margin:10px 0 0}
+@media (max-width:640px){.bp-gal-grid.hero{grid-template-columns:1fr 1fr}.bp-gal-grid.hero figure:first-child{grid-column:span 2;grid-row:auto;aspect-ratio:16/10}}
+@media (prefers-reduced-motion:reduce){.bp-chip{transition:none}.bp-chip:hover{transform:none}}
+
+/* ===== v1.7 account + nights hint ===== */
+.acct{display:flex;justify-content:flex-end;align-items:center;gap:12px;position:relative;margin-bottom:10px;flex-wrap:wrap}
+.acct-note{font-size:13px;color:var(--band-muted)}
+.acct-note.err,.acct-stat.err{color:#ffb3a8}
+.acct-btn{display:inline-flex;align-items:center;gap:8px;font:600 14px var(--body);color:var(--indigo-ink);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:8px 16px;cursor:pointer;transition:background .15s}
+.acct-btn:hover{background:rgba(255,255,255,.18)}
+.acct-btn:focus-visible{outline:3px solid var(--marigold);outline-offset:2px}
+.acct-btn img,.acct-av{width:24px;height:24px;border-radius:50%;flex:none}
+.acct-av{display:grid;place-items:center;background:var(--marigold);color:var(--marigold-ink);font-size:12px}
+.acct-panel{position:absolute;right:0;top:calc(100% + 8px);z-index:40;width:min(330px,92vw);background:var(--surface);color:var(--ink);border-radius:22px;padding:18px;box-shadow:0 18px 40px rgba(0,0,0,.4);display:flex;flex-direction:column;gap:10px}
+.acct-panel .alt{font-size:12.5px}
+.acct-stat{font-size:13px;color:var(--muted)}
+.acct-panel .btn.ghost{color:var(--ink)}
+.nights{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 16px;border-radius:18px;background:color-mix(in srgb,var(--marigold) 22%,transparent);border-left:4px solid var(--marigold);font-size:14px}
+.nights span{flex:1 1 280px;min-width:0}
+.nights.short{background:color-mix(in srgb,var(--ok) 16%,transparent);border-left-color:var(--ok)}
 </style>
 </head>
 <body>
@@ -476,6 +542,17 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 
 <div class="band">
   <div class="wrap">
+    <div class="acct" id="acct" hidden>
+      <span class="acct-note" id="acctNote" role="status"></span>
+      <button type="button" class="acct-btn" id="acctBtn" aria-haspopup="true" aria-expanded="false" aria-controls="acctPanel"></button>
+      <div class="acct-panel" id="acctPanel" hidden>
+        <b id="acctWho"></b>
+        <span class="acct-stat" id="acctStat" role="status"></span>
+        <span class="alt">Your trips are saved as one small file in a hidden app folder in your own Google Drive. Wanderly has no server and cannot see your other files.</span>
+        <div class="row"><button type="button" class="btn small" id="acctSync">Sync now</button><button type="button" class="btn ghost small" id="acctOut">Sign out</button></div>
+        <button type="button" class="btn ghost small" id="acctDel">Delete synced copy</button>
+      </div>
+    </div>
     <div class="brand">
       <img class="logo" src="/assets/mark-96.png" srcset="/assets/mark-96.png 1x, /assets/mark-192.png 2x" width="64" height="64" alt="Wanderly logo">
       <div class="brand-text">
@@ -486,6 +563,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
     </div>
     <nav class="tabs" aria-label="Sections">
       <a href="#plan" id="tab-plan">Plan a trip</a>
+      <a href="#budget" id="tab-budget">Budget planner</a>
       <a href="#weekends" id="tab-weekends">Long weekends</a>
       <a href="#saved" id="tab-saved">Saved &amp; compare<span class="count" id="savedCount"></span></a>
       <a href="#split" id="tab-split">Split costs</a>
@@ -584,6 +662,19 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
     <div class="list" id="list"></div>
   </section>
 
+  <section id="v-budget" hidden>
+    <div class="view-head"><h2>Budget planner</h2><p>Already know where you want to go? Search the place and Wanderly prices the whole trip for the dates and group set above: getting there, where to stay, food, local transport and activities. It never suggests a place, that part is yours.</p></div>
+    <div class="bp-search">
+      <label class="bp-q" for="to">Where are you going?</label>
+      <div class="combo" id="toBox">
+        <input id="to" type="text" role="combobox" aria-expanded="false" aria-controls="toList" aria-autocomplete="list" placeholder="Search any town, city or region in India" autocomplete="off" spellcheck="false">
+        <ul id="toList" role="listbox" aria-label="Matching places" hidden></ul>
+      </div>
+      <div class="bp-chips" id="toTry" role="group" aria-label="Try a place"><span class="bp-l">Try</span></div>
+    </div>
+    <div id="bpBody"></div>
+  </section>
+
   <section id="v-weekends" hidden>
     <div class="view-head"><h2>Long weekends ahead</h2><p>Central government holidays that fall next to a weekend, and how many days of leave turn them into a trip. Your state or college calendar may differ.</p></div>
     <div class="lw" id="lwList"></div>
@@ -631,7 +722,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
     <div class="help" id="help"></div>
     <span><span class="dot"></span>Live buttons open real-time results on that site: trains and seats on IRCTC, flight fares on Google Flights and Skyscanner, running status on the Railways' NTES site.</span>
     <span>Commute times, fares and trip costs on this page are estimates worked out from distance, not live data. Prices, weather and road conditions change, so check on the booking site before you pay. Wanderly has no tie-up with any of these sites.</span>
-    <span id="appVer" style="opacity:.7">Wanderly v1.5.0</span>
+    <span>Signing in with Google is optional. If you do, your trips sync through a hidden app folder in your own Google Drive; nothing is stored on a Wanderly server.</span>
+    <span id="appVer" style="opacity:.7">Wanderly v1.7.0</span>
   </footer>
 </main>
 
@@ -795,10 +887,10 @@ const HUBS=[["AMD",23.07,72.63],["BOM",19.09,72.87],["DEL",28.56,77.10],["BLR",1
 function nearestHub(lat,lon){let b=HUBS[0],m=1e9;HUBS.forEach(h=>{const d=km([lat,lon],[h[1],h[2]]);if(d<m){m=d;b=h}});return b[0]}
 function addPlace(g){if(!CITIES[g.k])CITIES[g.k]=[g.lat,g.lon,nearestHub(g.lat,g.lon),g.name]}
 const load=(k,f)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}};
-const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(window.__syncTouch&&(k==="wanderly-prefs-v4"||k==="wanderly-pack"||k==="wanderly-split"))window.__syncTouch()};
 
 /* ---------- state ---------- */
-const st=Object.assign({who:"students",pax:4,couples:1,dep:"",ret:"",budget:15000,from:"Ahmedabad",region:"any",vibes:[],safe:[],saved:[]},load("wanderly-prefs-v4",{}));
+const st=Object.assign({who:"students",pax:4,couples:1,dep:"",ret:"",budget:15000,from:"Ahmedabad",region:"any",vibes:[],safe:[],saved:[],dest:null,tier:"mid"},load("wanderly-prefs-v4",{}));
 if(!st.dep||parse(st.dep)<today){const f=nextFriday(addDays(today,3));st.dep=iso(f);st.ret=iso(addDays(f,4))}
 if(!st.ret||daysBetween(st.dep,st.ret)<1)st.ret=iso(addDays(parse(st.dep),4));
 if(st.fromGeo&&st.fromGeo.k===st.from)addPlace(st.fromGeo);
@@ -1051,16 +1143,22 @@ function shareText(d,x,it){
 
 /* ---------- destination photos (Wikipedia page images, fetched in the browser and cached) ---------- */
 const WIKI={"kasol-parvati-valley":"Parvati Valley","mcleod-ganj-dharamshala":"McLeod Ganj","leh-ladakh":"Ladakh","gangtok-north-sikkim":"Gangtok","shillong-cherrapunji":"Shillong","andaman-havelock-neil":"Havelock Island","lonavala-khandala":"Lonavala","alleppey":"Alappuzha","manali":"Manali, Himachal Pradesh","auli":"Auli, Uttarakhand","ziro":"Ziro, Arunachal Pradesh","goa":"Goa","coorg":"Kodagu district","pondicherry":"Pondicherry"};
-let photoCache={};try{photoCache=JSON.parse(localStorage.getItem("wanderly-photos-v1")||"{}")}catch(e){}
+let photoCache={};try{photoCache=JSON.parse(localStorage.getItem("wanderly-photos-v2")||"{}")}catch(e){}
 const photoReq={};
+/* Picks a photo URL Wikimedia will actually serve: a standard 960px thumb when the original is big enough, else the original itself. */
+function heroFrom(j){
+  const th=j&&j.thumbnail&&j.thumbnail.source, oi=j&&j.originalimage; if(!th)return null;
+  const u=(oi&&oi.width>=960)?th.replace(/\/(\d+)px-/,"/960px-"):(oi&&oi.source)||th;
+  return {u,p:j.content_urls&&j.content_urls.desktop&&j.content_urls.desktop.page||""};
+}
 function getPhoto(id,name){
   if(photoCache[id]!==undefined)return Promise.resolve(photoCache[id]);
   if(photoReq[id])return photoReq[id];
   const title=WIKI[id]||name;
   return photoReq[id]=fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(title.replace(/ /g,"_"))+"?redirect=true")
     .then(r=>r.ok?r.json():null).then(j=>{
-      const th=j&&j.thumbnail&&j.thumbnail.source; const rec=th?{u:th.replace(/\/(\d+)px-/,"/900px-"),p:j.content_urls&&j.content_urls.desktop&&j.content_urls.desktop.page||""}:null;
-      photoCache[id]=rec; try{localStorage.setItem("wanderly-photos-v1",JSON.stringify(photoCache))}catch(e){}
+      const rec=heroFrom(j);
+      photoCache[id]=rec; try{localStorage.setItem("wanderly-photos-v2",JSON.stringify(photoCache))}catch(e){}
       return rec;
     }).catch(()=>null);
 }
@@ -1094,6 +1192,10 @@ function renderPlan(){
     const matched=d.t.filter(t=>st.vibes.includes(t));
     const why=[matched.length?"Matches "+matched.join(", ").toLowerCase():null,(st.who==="students"?d.st:d.cp)>=5?(st.who==="students"?"a backpacker favourite":"very couple friendly"):null,fit].filter(Boolean).join(" · ");
     const wa="https://wa.me/?text="+enc(shareText(d,x,it));
+    const rng=d.min===d.max?d.min+" night"+(d.min>1?"s":""):d.min+" to "+d.max+" nights", cut=n-d.min, perNight=x.stayCost/(Math.max(n,0)+1);
+    const longTrip=j.h>=18?" Each way takes about "+hrs(j.h)+", so very short trips spend most of their time travelling.":"";
+    const nightsBox=n>d.min?`<div class="nights"><span>You have ${n} night${n>1?"s":""} here, ${n>d.max?"more than most people need":"but most people are happy with"} ${esc(rng)}. Cutting ${cut} night${cut>1?"s":""} would save about ${rupee(perNight*cut)} per person.${esc(longTrip)}</span><button type="button" class="btn ghost small" data-act="shorten" data-cut="${cut}">Make it ${d.min} night${d.min>1?"s":""}</button></div>`
+      :(n>=1&&n<d.min?`<div class="nights short"><span>Only ${n} night${n>1?"s":""} here. This place works better with ${esc(rng)}.</span></div>`:"");
     return `<article class="ticket" data-id="${d.id}">
       <div class="stub" data-photo="${esc(d.id)}">
         <div class="photo" aria-hidden="true"></div>
@@ -1118,6 +1220,7 @@ function renderPlan(){
           <div class="pills">${seasonPill}${n<1?'<span class="pill bad">Too far for these dates</span>':x.est>st.budget?'<span class="pill bad">Above budget</span>':""}</div></div></div>
         <div class="tags">${d.t.map(t=>"<span>"+t+"</span>").join("")}${d.sw?'<span class="safe">Solo-women friendly</span>':""}${d.fam?'<span class="safe">Family approved</span>':""}</div>
         <p class="why">${esc(why.charAt(0).toUpperCase()+why.slice(1))}.</p>
+        ${nightsBox}
 
         <div class="journey">
           <h4>Commute options</h4>
@@ -1146,7 +1249,9 @@ function renderPlan(){
   hydratePhotos($("list"));
 }
 $("list").addEventListener("click",e=>{
-  const b=e.target.closest("[data-act]"); if(!b)return; const card=b.closest(".ticket"), id=card.dataset.id;
+  const b=e.target.closest("[data-act]"); if(!b)return;
+  if(b.dataset.act==="shorten"){st.ret=iso(addDays(parse(st.ret),-(+b.dataset.cut||0)));changed();return}
+  const card=b.closest(".ticket"), id=card.dataset.id;
   if(b.dataset.act==="save"){toggleSave(id);const on=st.saved.includes(id);b.setAttribute("aria-pressed",on);b.textContent=on?"★ Saved":"☆ Save";return}
   if(b.dataset.act==="copy"){
     const x=lastPicks.find(p=>p.d.id===id), text=shareText(x.d,x,itinerary(x.d,x.j)), box=card.querySelector(".copybox");
@@ -1159,6 +1264,295 @@ $("list").addEventListener("change",e=>{
   const set=new Set(packState[id]||[]); c.checked?set.add(+c.dataset.k):set.delete(+c.dataset.k); packState[id]=[...set]; save("wanderly-pack",packState);
   const total=card.querySelectorAll(".checks input").length; card.querySelector("summary span").textContent=card.querySelectorAll(".checks input:checked").length+"/"+total+" packed";
 });
+/* ---------- budget planner (v1.6) ---------- */
+const TIERS=[{k:"lean",n:"Lean"},{k:"mid",n:"Comfortable"},{k:"plush",n:"Premium"}];
+const PTYPES={
+  city:{n:"City",stay:[900,2300,5200],food:1,loc:260,act:1,peak:[10,11,12,1,2,3],off:[4,5,6],tags:[],
+    around:"Metro, autos and app cabs cover most of it. Keep a little extra for late-night rides."},
+  hills:{n:"Hills",stay:[800,2000,4800],food:1,loc:420,act:1.1,peak:[4,5,6,10,12],off:[7,8],tags:["Mountains"],
+    around:"Shared taxis link the villages. A hired cab for sightseeing costs more than it looks on steep roads, so split it."},
+  beach:{n:"Beach",stay:[900,2400,5500],food:1.1,loc:380,act:1.2,peak:[11,12,1,2],off:[6,7,8,9],tags:["Beach"],
+    around:"Rented scooters usually beat taxis along the coast. Fix a cab price before you get in."},
+  heritage:{n:"Heritage & small town",stay:[800,2000,5000],food:.95,loc:280,act:1,peak:[10,11,12,1,2,3],off:[4,5,6],tags:["Heritage"],
+    around:"Autos and e-rickshaws cover the old town. Hire a cab for the day for forts and sights outside it."},
+  remote:{n:"Remote & high altitude",stay:[700,1500,3500],food:.85,loc:520,act:1.3,peak:[5,6,9,10],off:[],tags:["Mountains","Adventure"],
+    around:"Distances are long and public transport is thin. Shared jeeps are cheapest; a private cab is the usual way to cover several sights."}
+};
+const ptype=dest=>PTYPES[dest.type]||PTYPES.city;
+const BP_COL=["#22c7a9","#ffb23f","#ff7a45","#8f6bff","#8fe36a","#9aa58a"];
+const stayDesc=(tier,couple)=>couple?{lean:"Simple private rooms in guesthouses",mid:"3-star hotels or well-reviewed homestays",plush:"4-star hotels or resorts"}[tier]:{lean:"Hostel beds or basic guesthouse rooms, up to 3 to a room",mid:"3-star hotels or homestays, 2 to a room",plush:"4-star hotels or resorts, 2 to a room"}[tier];
+
+if(st.dest&&!(typeof st.dest.name==="string"&&isFinite(st.dest.lat)&&isFinite(st.dest.lon)&&PTYPES[st.dest.type]))st.dest=null;
+if(!TIERS.some(t=>t.k===st.tier))st.tier="mid";
+
+function typeFromD(d){
+  if(HIGH.includes(d.id))return "remote";
+  const t=d.t;
+  if(t.includes("Beach"))return "beach";
+  if(t.includes("Mountains")||t.includes("Snow"))return "hills";
+  if(t.includes("Heritage")||t.includes("Spiritual")||t.includes("Desert"))return "heritage";
+  if(t.includes("Nature")||t.includes("Adventure")||t.includes("Offbeat"))return "hills";
+  return "city";
+}
+function guessType(it){
+  if(it.pop>=1e6)return "city";
+  if(it.elev>=2800)return "remote";
+  if(it.elev>=1100)return "hills";
+  return "heritage";
+}
+function typeFromText(txt){
+  const t=txt.toLowerCase();
+  if(/\b(beach|beaches|coastal|seaside|island|shore)\b/.test(t))return "beach";
+  if(/hill station|himalay|mountain|valley|ski resort|alpine|plateau/.test(t))return "hills";
+  if(/\b(fort|palace|temple|pilgrim\w*|heritage|historic|ancient|holy|ghats?|monastery)\b/.test(t))return "heritage";
+  return null;
+}
+const isNewYear=d=>{const m=d.getMonth()+1,x=d.getDate();return (m===12&&x>=24)||(m===1&&x<=2)};
+function seasonOf(dest,m,src){
+  if(src)return src.best.includes(m)?"peak":src.ok.includes(m)?"shoulder":"off";
+  const pt=ptype(dest);return pt.peak.includes(m)?"peak":pt.off.includes(m)?"off":"shoulder";
+}
+function bpObj(dest){
+  const d=dest.did?D.find(x=>x.id===dest.did):null, hub=nearestHub(dest.lat,dest.lon), hc=HUBS.find(h=>h[0]===hub), hubKm=hc?km([dest.lat,dest.lon],[hc[1],hc[2]]):0;
+  return {id:dest.did||"",n:dest.name,s:dest.admin||"",t:ptype(dest).tags,
+    g:[dest.lat,dest.lon,d?d.g[2]:hub,d?d.g[3]:dest.name+" (nearest railhead)"],flyOnly:d?!!d.flyOnly:hubKm>350,src:d,hubKm};
+}
+function fareOneWay(j,ti){
+  if(j.k==="Local")return [150,300,800][ti];
+  if(j.k==="Flight")return j.cost*[0.75,1,1.35][ti];
+  if(ti===0)return j.hasBus?Math.min(j.fare.sl,j.fare.bus*0.8):j.fare.sl;
+  if(ti===1)return j.fare.a3;
+  return j.hasFly&&j.air>500?j.fare.fly:j.fare.a2;
+}
+function modeLabel(j,ti){
+  if(j.k==="Local")return "Cab or local bus";
+  if(j.k==="Flight")return "Flight";
+  if(ti===0)return j.hasBus&&j.fare.bus*0.8<j.fare.sl?"AC bus":"Sleeper train";
+  if(ti===1)return "3AC train";
+  return j.hasFly&&j.air>500?"Flight":"2AC train";
+}
+function bpCompute(dest,tier){
+  const o=bpObj(dest), j=journey(o), T=daysBetween(st.dep,st.ret), {overnight,n}=legs(j,T), P=pax();
+  const ti=TIERS.findIndex(t=>t.k===tier), pt=ptype(dest), nn=Math.max(n,0), days=nn+1;
+  const arrive=overnight?addDays(parse(st.dep),1):parse(st.dep);
+  const rooms=st.who==="couple"?st.couples:(ti===0?Math.ceil(P/3):Math.ceil(P/2));
+  const bed=(st.who!=="couple"&&ti===0&&P===1)?0.55:1;
+  let stay=0;
+  for(let i=0;i<nn;i++){
+    const nd=addDays(arrive,i), sn=seasonOf(dest,nd.getMonth()+1,o.src);
+    let mult=sn==="peak"?1.3:sn==="off"?0.8:1; if(isNewYear(nd))mult*=1.4;
+    stay+=pt.stay[ti]*mult*rooms*bed;
+  }
+  const food=[350,750,1500][ti]*pt.food*days;
+  const local=pt.loc*[0.7,1,1.6][ti]*groupFactor()*days;
+  const acts=[150,400,900][ti]*pt.act*days*0.85;
+  const travel=fareOneWay(j,ti)*2, stayPP=stay/P;
+  const buffer=(stayPP+food+local+acts)*0.08;
+  const pp={travel,stay:stayPP,food,local,acts,buffer};
+  const total=travel+stayPP+food+local+acts+buffer;
+  return {o,j,n,nn,days,rooms,arrive,overnight,pp,total,group:total*P,mode:modeLabel(j,ti),rate:nn&&rooms?stay/(nn*rooms):0};
+}
+
+/* photos from Wikipedia: one hero image and a small gallery, cached in this browser */
+const mediaCache=load("wanderly-media-v1",{}), mediaReq={};
+const wj=u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>undefined);
+function fname(u){const p=u.split("/"),l=p.pop();return /^\d+px-/.test(l)?p.pop():l}
+function saveMedia(){const ks=Object.keys(mediaCache);if(ks.length>80)ks.slice(0,ks.length-80).forEach(k=>delete mediaCache[k]);try{localStorage.setItem("wanderly-media-v1",JSON.stringify(mediaCache))}catch(e){}}
+function placeMedia(dest){
+  const key=dest.k;
+  if(mediaCache[key]!==undefined)return Promise.resolve(mediaCache[key]);
+  if(mediaReq[key])return mediaReq[key];
+  return mediaReq[key]=(async()=>{
+    const d=dest.did?D.find(x=>x.id===dest.did):null, cands=[];
+    if(d&&WIKI[d.id])cands.push(WIKI[d.id]);
+    if(dest.admin)cands.push(dest.name+", "+dest.admin);
+    cands.push(dest.name);
+    let s=null,failed=false;
+    for(const c of [...new Set(cands)]){
+      const r=await wj("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(c.replace(/ /g,"_"))+"?redirect=true");
+      if(r===undefined){failed=true;continue}
+      if(!r||r.type!=="standard")continue;
+      const co=r.coordinates; if(co&&km([co.lat,co.lon],[dest.lat,dest.lon])>300)continue;
+      s=r;break;
+    }
+    if(!s){delete mediaReq[key];if(!failed){mediaCache[key]=null;saveMedia()}return null}
+    const hero=heroFrom(s), th=s.thumbnail&&s.thumbnail.source;
+    const ml=await wj("https://en.wikipedia.org/api/rest_v1/page/media-list/"+encodeURIComponent(s.title.replace(/ /g,"_")));
+    const seen=new Set(th?[fname(th)]:[]), gal=[];
+    ((ml&&ml.items)||[]).forEach(it=>{
+      if(gal.length>=5||it.type!=="image"||it.showInGallery===false||!it.title)return;
+      if(/\.(svg|gif|webm|ogv|ogg|tif|tiff)$/i.test(it.title)||/map|flag|locator|logo|icon|emblem|seal|coat_of_arms|diagram|chart|graph|symbol|signature/i.test(it.title))return;
+      const ss=it.srcset&&it.srcset[0]; if(!ss||!ss.src)return;
+      const fix=u=>u.startsWith("//")?"https:"+u:u, u1=fix(ss.src), f=fname(u1); if(seen.has(f))return; seen.add(f);
+      gal.push({u:u1,u2:it.srcset[1]&&it.srcset[1].src?fix(it.srcset[1].src):"",t:"https://en.wikipedia.org/wiki/"+encodeURI(it.title.replace(/ /g,"_"))});
+    });
+    const rec={hero,gal,page:(s.content_urls&&s.content_urls.desktop&&s.content_urls.desktop.page)||"",text:((s.description||"")+" "+(s.extract||"")).slice(0,600)};
+    mediaCache[key]=rec;saveMedia();return rec;
+  })();
+}
+function bpFill(rec){
+  const stub=document.querySelector("#bpBody .stub"); if(!stub||!rec)return;
+  const hero=rec.hero||(rec.gal[0]&&{u:rec.gal[0].u,p:rec.page});
+  if(hero){const img=new Image();img.onload=()=>{if(!stub.isConnected)return;stub.querySelector(".photo").style.backgroundImage='url("'+hero.u+'")';stub.classList.add("has-photo");const c=stub.querySelector(".credit");if(c&&rec.page){c.href=rec.page;c.hidden=false}};img.src=hero.u}
+  const g=$("bpGal");
+  if(g&&rec.gal.length){
+    const grid=g.querySelector(".bp-gal-grid");
+    grid.className="bp-gal-grid"+(rec.gal.length>=5?" hero":"");
+    grid.innerHTML=rec.gal.map(x=>'<figure><a href="'+esc(x.t)+'" target="_blank" rel="noopener" aria-label="Open photo source"><img src="'+esc(x.u)+'"'+(x.u2?' srcset="'+esc(x.u2)+' 2x"':"")+' alt="'+esc(st.dest.name)+', photo from Wikipedia" loading="lazy" onerror="this.closest(\'figure\').remove()"></a></figure>').join("");
+    g.hidden=false;
+  }
+}
+function bpMedia(){
+  const dest=st.dest; if(!dest)return;
+  placeMedia(dest).then(rec=>{
+    if(!rec||!st.dest||st.dest.k!==dest.k||view()!=="budget")return;
+    if(st.dest.typeAuto&&!st.dest.refined&&!st.dest.did&&!(st.dest.pop>=1e6)){
+      st.dest.refined=true;const t=typeFromText(rec.text||"");
+      if(t&&t!==st.dest.type){st.dest.type=t;changed();return}
+      save("wanderly-prefs-v4",st);
+    }
+    bpFill(rec);
+  });
+}
+
+function bpShare(dest,C,all){
+  const P=pax(), T=daysBetween(st.dep,st.ret), t=TIERS.findIndex(x=>x.k===st.tier);
+  return ["Trip budget: "+dest.name+(dest.admin?", "+dest.admin:""),
+    fmtDate(parse(st.dep))+" to "+fmtDate(parse(st.ret))+" · "+T+" nights · "+whoText()+" from "+st.from,"",
+    TIERS[t].n+" style: "+rupee(C.total)+" per person"+(P>1?", "+rupee(C.group)+" for "+P:""),
+    "Travel, return "+rupee(C.pp.travel)+" ("+C.mode+")","Stay "+rupee(C.pp.stay),"Food "+rupee(C.pp.food),"Local transport "+rupee(C.pp.local),"Activities "+rupee(C.pp.acts),"","Range per person: "+rupee(all[0].total)+" (lean) to "+rupee(all[2].total)+" (premium)",
+    "Estimates only. Planned with Wanderly."].join("\n");
+}
+
+function renderBudget(){
+  const box=$("bpBody"), dest=st.dest; $("to").value=dest?dest.name:"";
+  if(!dest){box.innerHTML='<div class="empty">Search a place above and Wanderly will price the whole trip for your dates and group: getting there, where to stay, food, local transport and activities. You choose the place, Wanderly does the sums.</div>';return}
+  const P=pax(), T=daysBetween(st.dep,st.ret), couple=st.who==="couple", all=TIERS.map(t=>bpCompute(dest,t.k)), ti=TIERS.findIndex(t=>t.k===st.tier), C=all[ti], o=C.o, j=C.j, pt=ptype(dest);
+  const sn=seasonOf(dest,parse(st.dep).getMonth()+1,o.src);
+  const seasonPill=sn==="peak"?'<span class="pill ok">Peak season: higher stay prices</span>':sn==="off"?'<span class="pill good">Off-season: cheaper stays</span>':'<span class="pill good">Shoulder season</span>';
+  const warn=C.n<1?'<span class="pill bad">No night there on these dates</span>':"";
+  const cell=(i,h)=>'<td'+(i===ti?' class="sel"':"")+'>'+h+'</td>';
+  const row=(label,f,sub)=>'<tr><td>'+label+'</td>'+all.map((k,i)=>cell(i,rupee(f(k))+(sub?'<small>'+esc(sub(k))+'</small>':""))).join("")+'</tr>';
+  const table='<div class="scroll"><table class="bpt"><thead><tr><th scope="col"><span class="bp-l">Per person</span></th>'+all.map((k,i)=>'<th scope="col"'+(i===ti?' class="sel"':"")+'>'+TIERS[i].n+'</th>').join("")+'</tr></thead><tbody>'+
+    row("Travel, return",k=>k.pp.travel,k=>k.mode)+
+    row("Stay",k=>k.pp.stay,k=>k.rooms+" room"+(k.rooms>1?"s":"")+" for "+P)+
+    row("Food",k=>k.pp.food)+row("Local transport",k=>k.pp.local)+row("Activities and entry fees",k=>k.pp.acts)+row("Buffer for surprises",k=>k.pp.buffer)+
+    '<tr class="tot"><td>Per person</td>'+all.map((k,i)=>cell(i,rupee(k.total))).join("")+'</tr>'+
+    (P>1?'<tr class="tot"><td>Group of '+P+'</td>'+all.map((k,i)=>cell(i,rupee(k.group))).join("")+'</tr>':"")+'</tbody></table></div>';
+  const parts=[["Travel, return",C.pp.travel],["Stay",C.pp.stay],["Food",C.pp.food],["Local transport",C.pp.local],["Activities",C.pp.acts],["Buffer",C.pp.buffer]];
+  const bar='<div class="bp-bar" role="img" aria-label="Share of the '+TIERS[ti].n+' budget by category">'+parts.map((p,i)=>'<i style="width:'+(p[1]/C.total*100).toFixed(1)+'%;background:'+BP_COL[i]+'"></i>').join("")+'</div><ul class="bp-leg">'+parts.map((p,i)=>'<li><b style="background:'+BP_COL[i]+'"></b>'+p[0]+' '+rupee(p[1])+'</li>').join("")+'</ul>';
+  const CR=commuteRows(o,j), G=groupNotes(o,j), L=liveLinks(o,j), S=stayLinks(o,C.arrive,parse(st.ret));
+  const dep=parse(st.dep), ret=parse(st.ret), long=j.h>14;
+  const back=j.k==="Flight"?"Fly back":j.k==="Overnight train"?"Overnight train back":j.k==="Local"?"Head back":"Train or bus back";
+  const tl=[{t:1,l:fmtDate(dep),x:(long?"Around midday: ":C.overnight?"Evening: ":"Morning: ")+j.txt+" (about "+hrs(j.h)+")"+(C.overnight?". Sleep on board, arrive next morning.":".")},
+    C.n>=1?{l:fmtDate(C.arrive)+" to "+fmtDate(ret),x:"Check in and stay "+C.n+" night"+(C.n>1?"s":"")+". The days in between are yours to plan."}:{l:fmtDate(C.arrive),x:"These dates leave no night here once you add the journey. Push the return date out, or pick somewhere closer."},
+    {t:1,l:fmtDate(ret),x:back+" to "+st.from+(C.overnight?", home "+fmtDate(addDays(ret,1))+" morning":", home by night")}];
+  const notes=[];
+  const peakTxt=sn==="peak"?"These dates fall in peak season for this kind of place, so rooms cost about 30% more than usual. Book early.":sn==="off"?"These dates are off-season for this kind of place, so rooms cost about 20% less. Weather may be the trade-off.":"These dates fall in shoulder season, so prices should be close to normal.";
+  notes.push(peakTxt+(o.src?"":" Season pricing is a general pattern for this kind of place, not data for this town."));
+  if(dest.elev>=2500)notes.push({w:1,t:"Altitude is about "+Math.round(dest.elev)+" m. Take it easy on day one, drink plenty of water, and ask a doctor about altitude sickness before you go."});
+  if(isNewYear(C.arrive)||isNewYear(ret))notes.push("New Year week: stays are priced about 40% higher on those nights, and rooms sell out early.");
+  if(dest.type==="hills"||dest.type==="remote")notes.push("Trains stop at "+o.g[3]+". The last stretch is by road, and local transport above covers it.");
+  if(o.flyOnly&&!o.src)notes.push("This looks far from any railway, so flights are assumed.");
+  if(o.src&&o.src.note)notes.push(o.src.note);
+  if(o.src&&o.src.perm)notes.push({w:1,t:"Permit: "+o.src.perm});
+  if(o.src&&o.src.last)notes.push(o.src.last);
+  const pk=packing({id:o.id,t:o.t},parse(st.dep).getMonth()+1); if(dest.elev>=3000)pk.push("Ask a doctor about altitude sickness before you go");
+  const glass='<div class="kv total"><span>Per person</span><span>'+rupee(C.total)+'</span></div>'+(P>1?'<div class="kv"><span>Group of '+P+'</span><span>'+rupee(C.group)+'</span></div>':"")+
+    '<div class="kv"><span>Travel, return</span><span>'+rupee(C.pp.travel)+'</span></div><div class="kv"><span>Stay</span><span>'+rupee(C.pp.stay)+'</span></div><div class="kv"><span>Food, local, fun</span><span>'+rupee(C.pp.food+C.pp.local+C.pp.acts+C.pp.buffer)+'</span></div><a class="credit" hidden target="_blank" rel="noopener">Photo · Wikipedia</a>';
+  const wa="https://wa.me/?text="+enc(bpShare(dest,C,all));
+  box.innerHTML='<article class="ticket bp">'+
+    '<div class="stub"><div class="photo" aria-hidden="true"></div><div class="stub-pin"><div class="stub-top"><span class="rank">'+TIERS[ti].n+' style · '+T+' nights</span><div class="match">'+rupee(C.total)+'<small>per person</small></div></div><div class="stub-glass">'+glass+'</div></div></div>'+
+    '<div class="body">'+
+      '<div class="head"><div><h3>'+esc(dest.name)+'</h3><div class="state">'+esc((dest.admin?dest.admin+" · ":"")+"about "+Math.round(j.road/10)*10+" km by road from "+st.from)+'</div></div><div class="headR"><div class="pills">'+seasonPill+warn+'</div></div></div>'+
+      '<div class="bp-ctl"><span class="bp-l" id="bpTL">Stay style</span><div class="bp-chips" role="group" aria-labelledby="bpTL">'+TIERS.map(t=>'<button type="button" class="bp-chip" data-tier="'+t.k+'" aria-pressed="'+(t.k===st.tier)+'">'+t.n+'</button>').join("")+'</div><span class="alt">'+esc(stayDesc(st.tier,couple))+'</span></div>'+
+      '<div class="bp-ctl"><span class="bp-l" id="bpPL">This place feels like</span><div class="bp-chips" role="group" aria-labelledby="bpPL">'+Object.keys(PTYPES).map(k=>'<button type="button" class="bp-chip" data-type="'+k+'" aria-pressed="'+(k===dest.type)+'">'+PTYPES[k].n+'</button>').join("")+'</div><span class="alt">Prices follow the kind of place. Change this if Wanderly guessed wrong.</span></div>'+
+      '<div class="bp-box"><h4>Cost breakdown</h4>'+table+bar+'<p class="alt">Estimates from distance and typical prices, not live rates. Fares and rooms change with the date, so check the buttons below before you pay.</p></div>'+
+      '<div class="journey"><h4>Getting there from '+esc(st.from)+'</h4><div class="scroll"><table class="commute"><thead><tr><th>Mode</th><th>Time</th><th>Fare per person, one way</th></tr></thead><tbody>'+
+        CR.map(r=>'<tr'+(r.rec?' class="rec"':"")+'><td><b>'+esc(r.mode)+'</b>'+(r.rec?'<span class="badge">Suggested</span>':"")+'<span class="sub">'+esc(r.sub)+'</span></td><td class="n">'+esc(r.time)+'</td><td class="n">'+esc(r.fare)+'</td></tr>').join("")+'</tbody></table></div>'+
+        (j.alt?'<p class="alt">'+esc(j.alt)+'</p>':"")+G.map(g=>'<p class="gnote">'+esc(g)+'</p>').join("")+
+        '<div class="live">'+L.map(([lab,ls])=>'<div class="row"><span class="rl"><span class="dot"></span>'+lab+'</span>'+ls.map(l=>a(l[0],l[1],l[2])).join("")+'</div>').join("")+'</div></div>'+
+      '<div class="journey"><h4>Where to stay</h4><p class="alt">'+(C.nn?C.rooms+' room'+(C.rooms>1?'s':'')+' for '+P+', about '+rupee(C.rate)+' per room per night. ':"")+esc(stayDesc(st.tier,couple))+'.</p><div class="book"><div class="row"><span class="rl">Search</span>'+S.map(([t,u])=>a(t,u)).join("")+'</div></div></div>'+
+      '<div class="journey"><h4>Getting around there</h4><p class="alt">'+esc(pt.around)+' Budget about '+rupee(C.pp.local/C.days)+' a day each.</p></div>'+
+      '<ul class="plan">'+tl.map(r=>'<li'+(r.t?' class="travel"':"")+'><b>'+esc(r.l)+'</b><span>'+esc(r.x)+'</span></li>').join("")+'</ul>'+
+      '<ul class="bp-notes">'+notes.map(n=>typeof n==="string"?'<li>'+esc(n)+'</li>':'<li class="warn">'+esc(n.t)+'</li>').join("")+'</ul>'+
+      '<details class="pack"><summary>Packing list<span>'+pk.length+' items</span></summary><ul class="checks">'+pk.map(p=>'<li>'+esc(p)+'</li>').join("")+'</ul></details>'+
+      '<div class="book"><div class="row"><span class="rl">Share</span><a class="btn small ext" href="'+esc(wa)+'" target="_blank" rel="noopener">Send on WhatsApp</a><button type="button" class="btn ghost small" data-act="copy">Copy budget</button></div><textarea class="copybox" readonly hidden aria-label="Budget text to copy"></textarea></div>'+
+    '</div></article>'+
+    '<section class="bp-gal" id="bpGal" hidden><h3>What it looks like</h3><div class="bp-gal-grid"></div><p class="cr">Photos from Wikipedia and Wikimedia Commons. Tap a photo to see its author and licence.</p></section>';
+  box._share=()=>bpShare(dest,C,all);
+  bpMedia();
+  const rec=mediaCache[dest.k]; if(rec)bpFill(rec);
+}
+$("bpBody").addEventListener("click",e=>{
+  const t=e.target.closest("[data-tier],[data-type],[data-act]"); if(!t||!st.dest)return;
+  if(t.dataset.tier){st.tier=t.dataset.tier;changed();return}
+  if(t.dataset.type){st.dest.type=t.dataset.type;st.dest.typeAuto=false;st.dest.refined=true;changed();return}
+  if(t.dataset.act==="copy"){
+    const text=$("bpBody")._share(), box=$("bpBody").querySelector(".copybox");
+    const fb=()=>{box.value=text;box.hidden=false;box.focus();box.select();t.textContent="Select all and copy"};
+    try{navigator.clipboard.writeText(text).then(()=>{t.textContent="Copied";setTimeout(()=>t.textContent="Copy budget",1800)},fb)}catch(err){fb()}
+  }
+});
+
+/* destination search: same live place lookup as "Starting from", plus the hand-picked destinations */
+(function(){
+  const inp=$("to"),list=$("toList");let items=[],act=-1,ctl=null,tm=null;
+  const TRY=["Goa","Manali","Udaipur","Munnar","Pondicherry","Rishikesh"];
+  const local=q=>{
+    const out=[];
+    D.forEach(d=>{if(out.length<5&&(d.n.toLowerCase().includes(q)||d.s.toLowerCase().includes(q)))out.push({k:"d:"+d.id,name:d.n,sub:d.s,lat:d.g[0],lon:d.g[1],did:d.id})});
+    return out;
+  };
+  function remote(q,sig){
+    return fetch("https://geocoding-api.open-meteo.com/v1/search?name="+enc(q)+"&count=8&language=en&format=json&countryCode=IN",{signal:sig}).then(r=>r.ok?r.json():null).then(j=>
+      ((j&&j.results)||[]).filter(x=>x.country_code==="IN").map(x=>({k:x.name+"|"+x.latitude.toFixed(2)+","+x.longitude.toFixed(2),name:x.name,sub:x.admin1||"",lat:x.latitude,lon:x.longitude,elev:x.elevation,pop:x.population||0})));
+  }
+  function render(note){
+    list.innerHTML=items.map((it,i)=>'<li role="option" id="to'+i+'" data-i="'+i+'" aria-selected="'+(i===act)+'"><b>'+esc(it.name)+'</b><span>'+esc(it.sub||"India")+'</span></li>').join("")+(note?'<li class="note">'+esc(note)+'</li>':"");
+    list.hidden=!items.length&&!note;inp.setAttribute("aria-expanded",String(!list.hidden));
+    if(act>=0)inp.setAttribute("aria-activedescendant","to"+act);else inp.removeAttribute("aria-activedescendant");
+  }
+  function close(){items=[];act=-1;render()}
+  function pick(it){
+    const d=it.did?D.find(x=>x.id===it.did):null;
+    st.dest={k:it.k,name:it.name,admin:it.sub||"",lat:it.lat,lon:it.lon,elev:it.elev,pop:it.pop,did:it.did||"",type:d?typeFromD(d):guessType(it),typeAuto:!d,refined:!!d};
+    close();inp.value=it.name;
+    if(view()!=="budget")location.hash="budget";
+    changed();
+  }
+  inp.addEventListener("input",()=>{
+    const q=inp.value.trim().toLowerCase(); clearTimeout(tm); if(ctl)ctl.abort();
+    if(q.length<2){close();return}
+    items=local(q);act=items.length?0:-1;render(q.length>=3?"Searching more places…":"");
+    if(q.length<3)return;
+    tm=setTimeout(()=>{
+      ctl=new AbortController();
+      remote(q,ctl.signal).then(res=>{
+        const kk=x=>x.name.toLowerCase()+"|"+(x.sub||"").toLowerCase(), seen=new Set(items.map(kk));
+        items=items.concat(res.filter(x=>!seen.has(kk(x)))).slice(0,8);
+        act=items.length?0:-1;render(items.length?"":"No place found. Check the spelling or try a nearby town.");
+      }).catch(err=>{if(err&&err.name==="AbortError")return;render(items.length?"":"Place search needs an internet connection.")});
+    },250);
+  });
+  inp.addEventListener("keydown",e=>{
+    if(e.key==="ArrowDown"&&items.length){e.preventDefault();act=(act+1)%items.length;render()}
+    else if(e.key==="ArrowUp"&&items.length){e.preventDefault();act=(act-1+items.length)%items.length;render()}
+    else if(e.key==="Enter"){e.preventDefault();if(items[act])pick(items[act])}
+    else if(e.key==="Escape")close();
+  });
+  list.addEventListener("mousedown",e=>{const li=e.target.closest("li[data-i]");if(li){e.preventDefault();pick(items[+li.dataset.i])}});
+  inp.addEventListener("blur",()=>setTimeout(()=>{close();inp.value=st.dest?st.dest.name:""},120));
+  const tryBox=$("toTry");
+  tryBox.insertAdjacentHTML("beforeend",TRY.map(n=>'<button type="button" class="bp-chip" data-try="'+n+'">'+n+'</button>').join(""));
+  tryBox.addEventListener("click",async e=>{
+    const b=e.target.closest("[data-try]");if(!b)return;
+    const q=b.dataset.try, d=D.find(x=>x.n.toLowerCase().startsWith(q.toLowerCase()));
+    if(d){pick({k:"d:"+d.id,name:d.n,sub:d.s,lat:d.g[0],lon:d.g[1],did:d.id});return}
+    try{const res=await remote(q);if(res[0])pick(res[0])}catch(err){}
+  });
+})();
+
 function toggleSave(id){st.saved=st.saved.includes(id)?st.saved.filter(x=>x!==id):[...st.saved,id];save("wanderly-prefs-v4",st);syncForm()}
 
 /* ---------- long weekends ---------- */
@@ -1253,14 +1647,15 @@ $("help").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)
   try{navigator.clipboard.writeText(b.dataset.n).then(()=>{b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1500)},()=>{b.textContent="Select it"})}catch(err){b.textContent="Select it"}});
 
 /* ---------- routing & events ---------- */
-const VIEWS=["plan","weekends","saved","split"];
+const VIEWS=["plan","budget","weekends","saved","split"];
 function view(){const h=location.hash.slice(1);return VIEWS.includes(h)?h:"plan"}
 function route(){
   const v=view();
   VIEWS.forEach(x=>{$("v-"+x).hidden=x!==v;const t=$("tab-"+x);if(x===v)t.setAttribute("aria-current","page");else t.removeAttribute("aria-current")});
-  $("prefs").hidden=!(v==="plan"||v==="weekends"||v==="saved");
+  $("prefs").hidden=!(v==="plan"||v==="budget"||v==="weekends"||v==="saved");
+  ["budget","region","safety","vibes"].forEach(id=>{const f=$(id).closest(".field");if(f)f.hidden=v==="budget"});
   $("quick").hidden=v!=="plan";
-  if(v==="plan")renderPlan(); else if(v==="weekends")renderWeekends(); else if(v==="saved")renderSaved(); else renderSplit();
+  if(v==="plan")renderPlan(); else if(v==="budget")renderBudget(); else if(v==="weekends")renderWeekends(); else if(v==="saved")renderSaved(); else renderSplit();
 }
 function changed(){save("wanderly-prefs-v4",st);syncForm();route()}
 window.addEventListener("hashchange",route);
@@ -1287,6 +1682,172 @@ $("quick").addEventListener("click",e=>{
   changed();
   const t=document.querySelector("main");if(t)t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});
 });
+/* sync block */
+/* ---------- Google sign-in + sync to the person's own Drive (v1.7) ----------
+   No Wanderly server is involved. After sign-in the browser talks straight to Google Drive and keeps
+   one small JSON file in the app's hidden "appDataFolder" in the person's own Drive.
+   Needs a Google OAuth client ID in <meta name="google-client-id">; without one the sign-in button stays hidden. */
+const GCID=(document.querySelector('meta[name="google-client-id"]')||{}).content||"";
+const GSCOPE="openid email profile https://www.googleapis.com/auth/drive.appdata";
+const SYNCFILE="wanderly-sync.json", SYNCKEYS=["wanderly-prefs-v4","wanderly-pack","wanderly-split"];
+const syncMeta=Object.assign({updated:0,synced:0},load("wanderly-sync-meta",{}));
+const sync={tok:null,exp:0,user:load("wanderly-user",null),fileId:null,busy:false,msg:"",err:false,timer:null,client:null,gis:null,applying:false,lastPull:0,confirmDel:false};
+const syncValid=()=>!!sync.tok&&Date.now()<sync.exp;
+const saveMeta=()=>{try{localStorage.setItem("wanderly-sync-meta",JSON.stringify(syncMeta))}catch(e){}};
+const STATE_DEFAULTS=()=>({who:"students",pax:4,couples:1,dep:"",ret:"",budget:15000,from:"Ahmedabad",region:"any",vibes:[],safe:[],saved:[],dest:null,tier:"mid"});
+
+window.__syncTouch=()=>{
+  if(sync.applying)return;
+  syncMeta.updated=Date.now();saveMeta();
+  if(!sync.user)return;
+  clearTimeout(sync.timer);
+  if(syncValid())sync.timer=setTimeout(()=>push().catch(()=>{}),2500);
+  else{sync.msg="Changes are saved on this device. Reconnect to sync them.";sync.err=false;renderAcct()}
+};
+
+function loadGIS(){
+  if(sync.gis)return sync.gis;
+  return sync.gis=new Promise((res,rej)=>{
+    if(window.google&&google.accounts&&google.accounts.oauth2)return res();
+    const s=document.createElement("script");s.src="https://accounts.google.com/gsi/client";s.async=true;
+    s.onload=()=>res();s.onerror=()=>{sync.gis=null;rej(new Error("Could not load Google sign-in. Check your connection."))};
+    document.head.appendChild(s);
+  });
+}
+async function signIn(){
+  if(!GCID)return;
+  try{
+    sync.msg="Opening Google…";sync.err=false;renderAcct();
+    await loadGIS();
+    if(!sync.client)sync.client=google.accounts.oauth2.initTokenClient({client_id:GCID,scope:GSCOPE,callback:onToken,
+      error_callback:e=>{sync.msg=e&&e.type==="popup_closed"?"Sign-in was cancelled.":"Google sign-in did not finish. Allow pop-ups and try again.";sync.err=true;renderAcct()}});
+    sync.client.requestAccessToken(sync.user?{prompt:"",hint:sync.user.email}:{prompt:""});
+  }catch(e){sync.msg=e.message||"Sign-in failed.";sync.err=true;renderAcct()}
+}
+async function onToken(resp){
+  if(!resp||resp.error||!resp.access_token){sync.msg="Google sign-in was not completed.";sync.err=true;renderAcct();return}
+  if(!(resp.scope||"").includes("drive.appdata")){sync.msg="Drive access was not granted, so nothing can sync. Sign in again and allow it.";sync.err=true;renderAcct();return}
+  sync.tok=resp.access_token;sync.exp=Date.now()+Math.max(60,(+resp.expires_in||3600)-60)*1000;
+  try{
+    if(!sync.user){
+      const u=await fetch("https://www.googleapis.com/oauth2/v3/userinfo",{headers:{Authorization:"Bearer "+sync.tok}}).then(r=>r.ok?r.json():null);
+      sync.user={name:(u&&u.name)||"Signed in",email:(u&&u.email)||"",picture:(u&&u.picture)||""};
+      save("wanderly-user",sync.user);
+    }
+    await syncNow(true);
+  }catch(e){sync.msg=e.message||"Sync failed.";sync.err=true;renderAcct()}
+}
+async function drive(url,opt){
+  if(!syncValid()){sync.tok=null;throw new Error("Session expired. Tap Reconnect.")}
+  const r=await fetch(url,Object.assign({},opt,{headers:Object.assign({Authorization:"Bearer "+sync.tok},(opt&&opt.headers)||{})}));
+  if(r.status===401){sync.tok=null;throw new Error("Session expired. Tap Reconnect.")}
+  if(r.status===403)throw new Error("Drive refused the request. Make sure the Google Drive API is enabled for this app's Google project.");
+  if(!r.ok&&r.status!==404)throw new Error("Drive error "+r.status);
+  return r;
+}
+async function findFile(){
+  if(sync.fileId)return sync.fileId;
+  const r=await drive("https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&pageSize=1&fields=files(id)&q="+enc("name='"+SYNCFILE+"' and trashed=false"));
+  const j=await r.json();sync.fileId=(j.files&&j.files[0]&&j.files[0].id)||null;return sync.fileId;
+}
+const snapshot=()=>({v:1,updated:syncMeta.updated||Date.now(),prefs:st,pack:packState,split:sp});
+async function writeFile(payload){
+  const body=JSON.stringify(payload), id=await findFile();
+  if(id){await drive("https://www.googleapis.com/upload/drive/v3/files/"+id+"?uploadType=media",{method:"PATCH",headers:{"Content-Type":"application/json"},body});return}
+  const b="wanderly"+Date.now();
+  const mp="--"+b+"\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n"+JSON.stringify({name:SYNCFILE,parents:["appDataFolder"]})+"\r\n--"+b+"\r\nContent-Type: application/json\r\n\r\n"+body+"\r\n--"+b+"--";
+  const r=await drive("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id",{method:"POST",headers:{"Content-Type":"multipart/related; boundary="+b},body:mp});
+  sync.fileId=(await r.json()).id||null;
+}
+async function push(){
+  if(!sync.user||!syncValid()||sync.busy)return;
+  sync.busy=true;sync.msg="Syncing…";sync.err=false;renderAcct();
+  try{
+    if(!syncMeta.updated){syncMeta.updated=Date.now()}
+    await writeFile(snapshot());
+    syncMeta.synced=syncMeta.updated;saveMeta();
+    sync.msg="Synced at "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});sync.err=false;
+  }catch(e){sync.msg=e.message||"Sync failed.";sync.err=true}
+  finally{sync.busy=false;renderAcct()}
+}
+function applyRemote(r){
+  const conflict=syncMeta.updated>syncMeta.synced, keepSaved=conflict?[...new Set([...(r.prefs.saved||[]),...st.saved])]:null;
+  sync.applying=true;
+  try{
+    Object.keys(st).forEach(k=>delete st[k]);Object.assign(st,STATE_DEFAULTS(),r.prefs);
+    if(keepSaved)st.saved=keepSaved;
+    Object.keys(packState).forEach(k=>delete packState[k]);Object.assign(packState,r.pack||{});
+    if(r.split&&Array.isArray(r.split.names)&&Array.isArray(r.split.exps))sp=r.split;
+    if(st.fromGeo&&st.fromGeo.k===st.from)addPlace(st.fromGeo);
+    if(!CITIES[st.from]){st.from="Ahmedabad";delete st.fromGeo}
+    if(!st.dep||parse(st.dep)<today){const f=nextFriday(addDays(today,3));st.dep=iso(f);st.ret=iso(addDays(f,4))}
+    if(!st.ret||daysBetween(st.dep,st.ret)<1)st.ret=iso(addDays(parse(st.dep),4));
+    st.pax=Math.min(20,Math.max(1,+st.pax||4));st.couples=Math.min(8,Math.max(1,+st.couples||1));
+    st.saved=(st.saved||[]).filter(id=>D.some(d=>d.id===id));
+    if(st.dest&&!(typeof st.dest.name==="string"&&isFinite(st.dest.lat)&&isFinite(st.dest.lon)&&PTYPES[st.dest.type]))st.dest=null;
+    if(!TIERS.some(t=>t.k===st.tier))st.tier="mid";
+    save("wanderly-prefs-v4",st);save("wanderly-pack",packState);save("wanderly-split",sp);
+    syncMeta.updated=syncMeta.synced=Math.max(+r.updated||0,1);saveMeta();
+  }finally{sync.applying=false}
+  syncForm();route();
+  if(conflict){sync.timer=setTimeout(()=>{syncMeta.updated=Date.now();push().catch(()=>{})},500)}
+}
+async function syncNow(first){
+  if(!syncValid()){await signIn();return}
+  if(sync.busy)return;
+  sync.busy=true;sync.msg="Syncing…";sync.err=false;renderAcct();
+  try{
+    const id=await findFile();let remote=null;
+    if(id){const r=await drive("https://www.googleapis.com/drive/v3/files/"+id+"?alt=media");remote=r.ok?await r.json().catch(()=>null):null;if(r.status===404){sync.fileId=null}}
+    sync.busy=false;
+    if(remote&&remote.v===1&&remote.prefs&&(+remote.updated||0)>syncMeta.synced){applyRemote(remote);sync.msg="Synced from your Drive at "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})}
+    else if(syncMeta.updated>syncMeta.synced||!remote){await push();return}
+    else sync.msg="Up to date at "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
+    sync.err=false;sync.lastPull=Date.now();
+  }catch(e){sync.msg=e.message||"Sync failed.";sync.err=true}
+  finally{sync.busy=false;renderAcct()}
+}
+function signOut(){
+  try{if(sync.tok&&window.google&&google.accounts)google.accounts.oauth2.revoke(sync.tok,()=>{})}catch(e){}
+  sync.tok=null;sync.exp=0;sync.user=null;sync.fileId=null;sync.msg="";sync.confirmDel=false;
+  try{localStorage.removeItem("wanderly-user")}catch(e){}
+  $("acctPanel").hidden=true;renderAcct();
+}
+async function deleteCloud(){
+  if(!sync.confirmDel){sync.confirmDel=true;renderAcct();return}
+  sync.confirmDel=false;
+  try{const id=await findFile();if(id)await drive("https://www.googleapis.com/drive/v3/files/"+id,{method:"DELETE"});sync.fileId=null;syncMeta.synced=0;saveMeta();sync.msg="Synced copy deleted from your Drive. Your data stays on this device.";sync.err=false}
+  catch(e){sync.msg=e.message||"Could not delete.";sync.err=true}
+  renderAcct();
+}
+const G_LOGO='<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3.1-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>';
+function renderAcct(){
+  const box=$("acct"); if(!box)return;
+  if(!GCID){box.hidden=true;return}
+  box.hidden=false;
+  const btn=$("acctBtn"), panel=$("acctPanel"), u=sync.user;
+  if(!u){btn.innerHTML=G_LOGO+'<span>Sign in with Google</span>';btn.setAttribute("aria-expanded","false");panel.hidden=true;
+    $("acctNote").textContent=sync.msg||"Sync trips across your devices using your own Google Drive.";$("acctNote").className="acct-note"+(sync.err?" err":"");return}
+  const av=u.picture?'<img src="'+esc(u.picture)+'" alt="" referrerpolicy="no-referrer">':'<span class="acct-av" aria-hidden="true">'+esc((u.name||"?").charAt(0).toUpperCase())+'</span>';
+  btn.innerHTML=av+'<span>'+esc((u.name||"Account").split(" ")[0])+(syncValid()?"":" · reconnect")+'</span>';
+  btn.setAttribute("aria-expanded",String(!panel.hidden));
+  $("acctNote").textContent="";
+  $("acctWho").textContent=u.email||u.name;
+  $("acctStat").textContent=sync.msg||(syncValid()?"Connected.":"Sync is paused. Reconnect to sync your latest changes.");
+  $("acctStat").className="acct-stat"+(sync.err?" err":"");
+  $("acctSync").textContent=syncValid()?"Sync now":"Reconnect";$("acctSync").disabled=sync.busy;
+  $("acctDel").textContent=sync.confirmDel?"Tap again to delete":"Delete synced copy";
+}
+if(GCID){
+  $("acctBtn").addEventListener("click",()=>{if(!sync.user){signIn();return}$("acctPanel").hidden=!$("acctPanel").hidden;renderAcct()});
+  $("acctSync").addEventListener("click",()=>{syncNow()});
+  $("acctOut").addEventListener("click",signOut);
+  $("acctDel").addEventListener("click",deleteCloud);
+  document.addEventListener("click",e=>{if(!$("acctPanel").hidden&&!e.target.closest("#acct")){$("acctPanel").hidden=true;sync.confirmDel=false;renderAcct()}});
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&sync.user&&syncValid()&&!sync.busy&&Date.now()-sync.lastPull>30000)syncNow()});
+}
+renderAcct();
+
 syncForm();route();
 /* Service worker: makes Wanderly installable and usable offline. */
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){
