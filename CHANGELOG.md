@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.7.2
+- Google client ID added, so "Sign in with Google" is switched on.
+
 ## 1.7.1
 - Photos: each trip card now has a wide photo banner across the top instead of a photo stretched down a tall side column, so pictures are no longer zoomed or distorted. The price summary sits on the banner, and the leftover pink/orange/violet fallback colours were replaced with the green theme.
 - The "Sign in with Google" button is now always visible. Until a Google client ID is added it explains that sign-in is not switched on yet (see SYNC_SETUP.md).
