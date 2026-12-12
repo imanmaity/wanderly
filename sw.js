@@ -1,5 +1,5 @@
 /* Wanderly service worker. Bump VERSION on every release so old caches are dropped. */
-const VERSION = "1.7.0";
+const VERSION = "1.7.1";
 const CACHE = "wanderly-" + VERSION;
 const SHELL = [
   "/",

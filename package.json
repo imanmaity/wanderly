@@ -1,6 +1,6 @@
 {
   "name": "wanderly",
-  "version": "1.7.0",
+  "version": "1.7.1",
   "private": true,
   "description": "Wanderly: a trip planner for India. Static site, no build step.",
   "scripts": {

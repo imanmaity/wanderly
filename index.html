@@ -6,7 +6,7 @@
 <title>Wanderly – Explore more | India trip planner</title>
 <meta name="description" content="Wanderly is a trip planner for India for students, friend groups and couples. Pick dates, set who is going and get ranked destinations with a dated itinerary, train, bus and flight options with estimated times and fares, packing and permit checklists, a long-weekend finder and a group expense splitter.">
 <meta name="theme-color" content="#12260f">
-<meta name="application-version" content="1.7.0">
+<meta name="application-version" content="1.7.1">
 <meta name="google-client-id" content="">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-32.png">
@@ -535,6 +535,24 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .nights{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 16px;border-radius:18px;background:color-mix(in srgb,var(--marigold) 22%,transparent);border-left:4px solid var(--marigold);font-size:14px}
 .nights span{flex:1 1 280px;min-width:0}
 .nights.short{background:color-mix(in srgb,var(--ok) 16%,transparent);border-left-color:var(--ok)}
+
+/* ===== v1.7.1 photo banner: the photo sits in a wide banner at the top of each card (no more stretching down a tall column) and uses the green theme ===== */
+.ticket,.ticket.bp{grid-template-columns:1fr}
+.ticket .stub,.ticket:nth-child(n) .stub{display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:300px;padding:18px 22px;border-right:0;background:linear-gradient(160deg,#1d4a2a 0%,#0f4a44 60%,#2a4a14 100%)}
+.ticket .stub::before{background:linear-gradient(180deg,rgba(6,18,8,.55) 0%,rgba(6,18,8,.08) 34%,rgba(6,18,8,.12) 48%,rgba(6,20,10,.82) 100%)}
+.ticket .stub .photo{background-position:center 42%}
+.stub-pin{display:contents}
+.ticket .stub .stub-glass{align-self:stretch;width:auto;margin:0}
+.stub-glass{flex-direction:row;flex-wrap:wrap;align-items:flex-end;gap:14px 30px;padding:14px 22px;border-radius:22px;background:rgba(10,24,12,.5)}
+.stub-glass .kv{flex-direction:column;align-items:flex-start;gap:2px;padding:0;border-bottom:0;min-width:0}
+.stub-glass .kv span:last-child{font-size:17px}
+.stub-glass .kv.total span:last-child{font-size:24px}
+.stub-glass .credit{margin:0 0 0 auto;align-self:flex-end}
+@media (max-width:640px){
+  .ticket .stub,.ticket:nth-child(n) .stub{min-height:360px;padding:14px}
+  .stub-glass{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;padding:14px 16px}
+  .stub-glass .credit{grid-column:1/-1;margin:0}
+}
 </style>
 </head>
 <body>
@@ -723,7 +741,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
     <span><span class="dot"></span>Live buttons open real-time results on that site: trains and seats on IRCTC, flight fares on Google Flights and Skyscanner, running status on the Railways' NTES site.</span>
     <span>Commute times, fares and trip costs on this page are estimates worked out from distance, not live data. Prices, weather and road conditions change, so check on the booking site before you pay. Wanderly has no tie-up with any of these sites.</span>
     <span>Signing in with Google is optional. If you do, your trips sync through a hidden app folder in your own Google Drive; nothing is stored on a Wanderly server.</span>
-    <span id="appVer" style="opacity:.7">Wanderly v1.7.0</span>
+    <span id="appVer" style="opacity:.7">Wanderly v1.7.1</span>
   </footer>
 </main>
 
@@ -1823,7 +1841,6 @@ async function deleteCloud(){
 const G_LOGO='<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3.1-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>';
 function renderAcct(){
   const box=$("acct"); if(!box)return;
-  if(!GCID){box.hidden=true;return}
   box.hidden=false;
   const btn=$("acctBtn"), panel=$("acctPanel"), u=sync.user;
   if(!u){btn.innerHTML=G_LOGO+'<span>Sign in with Google</span>';btn.setAttribute("aria-expanded","false");panel.hidden=true;
@@ -1838,8 +1855,10 @@ function renderAcct(){
   $("acctSync").textContent=syncValid()?"Sync now":"Reconnect";$("acctSync").disabled=sync.busy;
   $("acctDel").textContent=sync.confirmDel?"Tap again to delete":"Delete synced copy";
 }
+$("acctBtn").addEventListener("click",()=>{
+  if(!GCID){sync.msg="Not switched on yet: the site owner needs to add a Google client ID (see SYNC_SETUP.md).";sync.err=true;renderAcct();return}
+  if(!sync.user){signIn();return}$("acctPanel").hidden=!$("acctPanel").hidden;renderAcct()});
 if(GCID){
-  $("acctBtn").addEventListener("click",()=>{if(!sync.user){signIn();return}$("acctPanel").hidden=!$("acctPanel").hidden;renderAcct()});
   $("acctSync").addEventListener("click",()=>{syncNow()});
   $("acctOut").addEventListener("click",signOut);
   $("acctDel").addEventListener("click",deleteCloud);

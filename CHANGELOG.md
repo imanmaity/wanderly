@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.1
+- Photos: each trip card now has a wide photo banner across the top instead of a photo stretched down a tall side column, so pictures are no longer zoomed or distorted. The price summary sits on the banner, and the leftover pink/orange/violet fallback colours were replaced with the green theme.
+- The "Sign in with Google" button is now always visible. Until a Google client ID is added it explains that sign-in is not switched on yet (see SYNC_SETUP.md).
+
 ## 1.7.0
 - Optional "Sign in with Google": your preferences, saved trips, packing ticks, split-cost data and Budget planner destination sync across devices. The data lives in one small file in a hidden app folder in your own Google Drive (drive.appdata scope). There is no Wanderly server or database. Sign out and "Delete synced copy" are in the account panel. The button stays hidden until a Google client ID is added; see SYNC_SETUP.md.
 - Trip cards now say plainly when your dates give more nights than a place needs ("You have 4 nights here, but most people are happy with 2 to 4"), show roughly how much cutting them saves, and have a one-tap "Make it 2 nights" button. They also warn when a place needs more nights than you have, and when the journey is so long that a very short trip is mostly travelling.
